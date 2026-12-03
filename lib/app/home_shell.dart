@@ -1,15 +1,32 @@
+import 'package:finance_app/features/rates/data/rates_service.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Bottom navigation with one branch per main section.
-class HomeShell extends StatelessWidget {
+class HomeShell extends ConsumerStatefulWidget {
   const new({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
+  ConsumerState<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends ConsumerState<HomeShell> {
+  @override
+  void initState() {
+    super.initState();
+    // Daily exchange-rate refresh; silent and harmless when offline.
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => ref.read(ratesServiceProvider).refreshIfDue(),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final navigationShell = widget.navigationShell;
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: navigationShell,

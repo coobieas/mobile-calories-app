@@ -8,6 +8,10 @@ import 'package:finance_app/core/utils/ids.dart';
 /// Supabase user id on first login).
 const localUserId = 'local';
 
+/// Current time in UTC. All instants are stored in UTC so that ISO text
+/// values compare correctly in SQL; convert with `toLocal()` for display.
+DateTime nowUtc() => DateTime.now().toUtc();
+
 /// Columns every synced table has: client-side UUID, owner, timestamps and
 /// soft delete. Deletions only set [deletedAt] so they can reach other devices.
 mixin SyncColumns on Table {
@@ -15,9 +19,9 @@ mixin SyncColumns on Table {
   TextColumn get userId =>
       text().named('user_id').withDefault(const Constant(localUserId))();
   DateTimeColumn get createdAt =>
-      dateTime().named('created_at').clientDefault(DateTime.now)();
+      dateTime().named('created_at').clientDefault(nowUtc)();
   DateTimeColumn get updatedAt =>
-      dateTime().named('updated_at').clientDefault(DateTime.now)();
+      dateTime().named('updated_at').clientDefault(nowUtc)();
   DateTimeColumn get deletedAt => dateTime().named('deleted_at').nullable()();
 
   @override
@@ -143,8 +147,18 @@ class Settings extends Table with SyncColumns {
   /// 1 = Monday … 7 = Sunday (ISO 8601).
   IntColumn get firstDayOfWeek =>
       integer().named('first_day_of_week').withDefault(const Constant(1))();
+
+  /// App lock with biometrics or the device passcode.
   BoolColumn get pinEnabled =>
       boolean().named('pin_enabled').withDefault(const Constant(false))();
+
+  /// How long the app may stay in the background before it locks again.
+  IntColumn get lockTimeoutSeconds =>
+      integer().named('lock_timeout_seconds').withDefault(const Constant(60))();
+  DateTimeColumn get lastBackupAt =>
+      dateTime().named('last_backup_at').nullable()();
+  DateTimeColumn get ratesUpdatedAt =>
+      dateTime().named('rates_updated_at').nullable()();
 }
 
 /// Templates for recurring operations (UI arrives in stage 3; the table and

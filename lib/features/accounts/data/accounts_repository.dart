@@ -40,16 +40,13 @@ class AccountsRepository {
 
   Future<void> rename(String id, String name) {
     return (_db.update(_db.accounts)..where((a) => a.id.equals(id))).write(
-      AccountsCompanion(
-        name: Value(name.trim()),
-        updatedAt: Value(DateTime.now()),
-      ),
+      AccountsCompanion(name: Value(name.trim()), updatedAt: Value(nowUtc())),
     );
   }
 
   /// Soft-deletes the account. Its operations stay for history and sync.
   Future<void> delete(String id) {
-    final now = DateTime.now();
+    final now = nowUtc();
     return (_db.update(_db.accounts)..where((a) => a.id.equals(id))).write(
       AccountsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
     );

@@ -212,12 +212,6 @@ abstract class AppLocalizations {
   /// **'Transfer'**
   String get transfer;
 
-  /// No description provided for @reportsComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Charts by category and month will appear here.'**
-  String get reportsComingSoon;
-
   /// No description provided for @settingsBaseCurrency.
   ///
   /// In en, this message translates to:
@@ -301,6 +295,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add an account first'**
   String get needAccountFirst;
+
+  /// No description provided for @addBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget'**
+  String get addBudget;
+
+  /// No description provided for @addCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get addCategory;
+
+  /// No description provided for @addSubcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subcategory'**
+  String get addSubcategory;
+
+  /// No description provided for @allExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'All expenses'**
+  String get allExpenses;
+
+  /// No description provided for @appLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLock;
+
+  /// No description provided for @appLockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint, face or device passcode'**
+  String get appLockHint;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get appVersion;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @archiveCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive category?'**
+  String get archiveCategory;
+
+  /// No description provided for @archiveCategoryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears from pickers. Past transactions keep it.'**
+  String get archiveCategoryMessage;
+
+  /// No description provided for @backupCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupCreated;
+
+  /// No description provided for @backupExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is stored only on this phone. Save an encrypted backup to Files, iCloud Drive, Google Drive or send it to yourself, so you can restore it on a new phone.'**
+  String get backupExplanation;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String backupLast(String date);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups yet'**
+  String get backupNever;
+
+  /// No description provided for @backupPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup is encrypted with this password. Without it the file cannot be restored.'**
+  String get backupPasswordHint;
+
+  /// No description provided for @backupPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get backupPasswordTitle;
+
+  /// No description provided for @backupReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Data lives only on this phone. Tap to save a copy.'**
+  String get backupReminderBody;
+
+  /// No description provided for @backupReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to make a backup'**
+  String get backupReminderTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup, restore, CSV export'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and export'**
+  String get backupTitle;
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetLeft(String amount);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get budgets;
+
+  /// No description provided for @budgetsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets yet. Set a monthly limit for a category or all expenses.'**
+  String get budgetsEmpty;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @createBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup'**
+  String get createBackup;
+
+  /// No description provided for @csvDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get csvDate;
+
+  /// No description provided for @csvType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get csvType;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The account disappears from the list. Its transactions stay in history.'**
+  String get deleteAccountMessage;
+
+  /// No description provided for @deleteBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete budget?'**
+  String get deleteBudget;
+
+  /// No description provided for @deleteTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction?'**
+  String get deleteTransaction;
+
+  /// No description provided for @editBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get editBudget;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get editCategory;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get editTransaction;
+
+  /// No description provided for @exchangeRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates'**
+  String get exchangeRates;
+
+  /// No description provided for @expensesByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses by category'**
+  String get expensesByCategory;
+
+  /// No description provided for @exportCsvAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all transactions to CSV'**
+  String get exportCsvAll;
+
+  /// No description provided for @exportCsvMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Export this month to CSV'**
+  String get exportCsvMonth;
+
+  /// No description provided for @fromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'From account'**
+  String get fromAccount;
+
+  /// No description provided for @incomeVsExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses by month'**
+  String get incomeVsExpenses;
+
+  /// No description provided for @lockAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock after'**
+  String get lockAfter;
+
+  /// No description provided for @lockImmediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockImmediately;
+
+  /// No description provided for @lockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String lockMinutes(int minutes);
+
+  /// No description provided for @lockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your finances'**
+  String get lockReason;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finances are locked'**
+  String get lockTitle;
+
+  /// No description provided for @lockUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get lockUnlock;
+
+  /// No description provided for @lockUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a screen lock on this device first'**
+  String get lockUnsupported;
+
+  /// No description provided for @manualRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual rate for today'**
+  String get manualRate;
+
+  /// No description provided for @missingRatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some amounts are not converted yet: no exchange rate. Connect to the internet or set the rate manually.'**
+  String get missingRatesHint;
+
+  /// No description provided for @monthExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses this month'**
+  String get monthExpenses;
+
+  /// No description provided for @monthIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income this month'**
+  String get monthIncome;
+
+  /// No description provided for @monthlyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit'**
+  String get monthlyLimit;
+
+  /// No description provided for @net.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get net;
+
+  /// No description provided for @noExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses this month'**
+  String get noExpenses;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get passwordMismatch;
+
+  /// No description provided for @passwordRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat password'**
+  String get passwordRepeat;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String passwordTooShort(int count);
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @privacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your financial data stays on your device.\n\n• Accounts, transactions, categories and budgets are stored only on this phone, in an encrypted database. The encryption key is kept in the iOS Keychain or Android Keystore.\n• The app has no accounts, no ads and no analytics. Your data is not sent to us or to third parties.\n• To convert currencies, the app downloads public exchange rates from frankfurter.dev. The request contains only currency codes, never your amounts or notes.\n• Backups and CSV files are created only when you ask, and you choose where to save them. Backups are encrypted with your password.\n• Deleting the app deletes all data on the phone. Keep a backup if you want to restore it later.\n\nQuestions: see the contact in the store listing.'**
+  String get privacyText;
+
+  /// No description provided for @ratesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update rates. Check the internet connection.'**
+  String get ratesFailed;
+
+  /// No description provided for @ratesLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {date}'**
+  String ratesLastUpdated(String date);
+
+  /// No description provided for @ratesNeverUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates have not been downloaded yet'**
+  String get ratesNeverUpdated;
+
+  /// No description provided for @ratesNoForeignAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'All accounts are in the main currency.'**
+  String get ratesNoForeignAccounts;
+
+  /// No description provided for @ratesNothingToUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to update'**
+  String get ratesNothingToUpdate;
+
+  /// No description provided for @ratesSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates: frankfurter.dev (central bank reference rates), downloaded once a day. A manual rate overrides the downloaded one for that day.'**
+  String get ratesSourceNote;
+
+  /// No description provided for @ratesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates updated'**
+  String get ratesUpdated;
+
+  /// No description provided for @receivedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received'**
+  String get receivedAmount;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restore;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get restoreBackup;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All current data on this phone will be replaced with the backup.'**
+  String get restoreConfirmBody;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all data?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Data restored'**
+  String get restoreDone;
+
+  /// No description provided for @restoreInvalidFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a backup file or it is damaged'**
+  String get restoreInvalidFile;
+
+  /// No description provided for @restoreNewerVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was made by a newer version. Update the app.'**
+  String get restoreNewerVersion;
+
+  /// No description provided for @restoreWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password'**
+  String get restoreWrongPassword;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsData;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get settingsSecurity;
+
+  /// No description provided for @tapToSetManualRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to set manually'**
+  String get tapToSetManualRate;
+
+  /// No description provided for @toAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get toAccount;
+
+  /// No description provided for @uncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get uncategorized;
 }
 
 class _AppLocalizationsDelegate

@@ -1,65 +1,264 @@
 import 'package:finance_app/app/app.dart';
 import 'package:finance_app/core/db/app_database.dart';
 import 'package:finance_app/core/db/database_provider.dart';
+import 'package:finance_app/core/db/tables.dart';
+import 'package:finance_app/core/money/currency.dart';
+import 'package:finance_app/core/money/money.dart';
+import 'package:finance_app/features/accounts/data/accounts_repository.dart';
+import 'package:finance_app/features/rates/data/rates_service.dart';
+import 'package:finance_app/features/security/data/device_authenticator.dart';
+import 'package:finance_app/features/settings/data/settings_repository.dart';
+import 'package:finance_app/features/transactions/data/transactions_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/fakes.dart';
 import 'helpers/test_database.dart';
+
+/// pumpAndSettle with a short timeout so a never-ending animation fails fast.
+Future<void> settle(WidgetTester tester) => tester.pumpAndSettle(
+  const Duration(milliseconds: 100),
+  EnginePhase.sendSemanticsUpdate,
+  const Duration(seconds: 10),
+);
+
+/// Runs real database work outside the fake-async test zone.
+Future<T> real<T>(WidgetTester tester, Future<T> Function() body) async =>
+    (await tester.runAsync(body)) as T;
 
 void main() {
   late AppDatabase db;
+  late FakeAuthenticator auth;
 
-  setUp(() => db = createTestDatabase());
+  setUp(() {
+    db = createTestDatabase();
+    auth = FakeAuthenticator();
+  });
   tearDown(() => db.close());
 
   Future<void> pumpApp(
     WidgetTester tester, {
     Locale locale = const Locale('ru'),
   }) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
     tester.platformDispatcher.localesTestValue = [locale];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          httpClientProvider.overrideWithValue(offlineHttpClient()),
+          deviceAuthenticatorProvider.overrideWithValue(auth),
+        ],
         child: const FinanceApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    await settle(tester);
+  }
+
+  Future<String> createAccount(
+    WidgetTester tester,
+    String name,
+    Currency currency,
+    int initial,
+  ) {
+    return real(
+      tester,
+      () => AccountsRepository(db).create(
+        name: name,
+        type: AccountType.card,
+        initialBalance: Money(initial, currency),
+      ),
+    );
   }
 
   testWidgets('starts on the dashboard and switches tabs', (tester) async {
     await pumpApp(tester);
-    expect(find.text('Общий баланс'), findsOneWidget);
+    expect(find.text('Счетов пока нет. Добавьте первый.'), findsWidgets);
 
     await tester.tap(find.text('Счета'));
-    await tester.pumpAndSettle();
-    expect(find.text('Счетов пока нет. Добавьте первый.'), findsOneWidget);
+    await settle(tester);
+    expect(find.text('Добавить счёт'), findsOneWidget);
+
+    await tester.tap(find.text('Отчёты'));
+    await settle(tester);
+    expect(find.text('В этом месяце расходов нет'), findsOneWidget);
 
     await tester.tap(find.text('Настройки'));
-    await tester.pumpAndSettle();
-    expect(find.text('UAH'), findsOneWidget);
+    await settle(tester);
+    expect(find.text('Основная валюта'), findsOneWidget);
   });
 
   testWidgets('adds an account and shows its balance', (tester) async {
     await pumpApp(tester, locale: const Locale('en'));
     await tester.tap(find.text('Accounts'));
-    await tester.pumpAndSettle();
+    await settle(tester);
 
     await tester.tap(find.text('Add account'));
-    await tester.pumpAndSettle();
+    await settle(tester);
 
-    // Validation blocks an empty name.
     await tester.tap(find.byKey(const Key('saveAccount')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('Required'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('accountName')), 'Wallet');
     await tester.enterText(find.byKey(const Key('accountBalance')), '1250.5');
     await tester.tap(find.byKey(const Key('saveAccount')));
-    await tester.pumpAndSettle();
+    await settle(tester);
 
     expect(find.text('Wallet'), findsOneWidget);
     expect(find.textContaining('1,250.50'), findsOneWidget);
+  });
+
+  testWidgets('records an expense from the dashboard', (tester) async {
+    await createAccount(tester, 'Card', Currency.uah, 100000);
+    await pumpApp(tester, locale: const Locale('en'));
+    expect(find.textContaining('1,000.00'), findsWidgets);
+
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('amountField')), '250');
+    await tester.tap(find.text('Продукты'));
+    await tester.enterText(find.byKey(const Key('noteField')), 'Groceries');
+    await tester.tap(find.byKey(const Key('saveTransaction')));
+    await settle(tester);
+
+    // Back on the dashboard: balance and recent list updated.
+    expect(find.textContaining('750.00'), findsWidgets);
+    expect(find.textContaining('Groceries'), findsOneWidget);
+
+    // Edit it from the list.
+    await tester.tap(find.textContaining('Groceries'));
+    await settle(tester);
+    expect(find.text('Edit transaction'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('amountField')), '300');
+    await tester.tap(find.byKey(const Key('saveTransaction')));
+    await settle(tester);
+    expect(find.textContaining('700.00'), findsWidgets);
+
+    // Delete it.
+    await tester.tap(find.textContaining('Groceries'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('deleteTransaction')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('confirmAction')));
+    await settle(tester);
+    expect(find.textContaining('Groceries'), findsNothing);
+    expect(find.textContaining('1,000.00'), findsWidgets);
+  });
+
+  testWidgets('cross-currency transfer asks for the received amount', (
+    tester,
+  ) async {
+    await createAccount(tester, 'Card', Currency.uah, 100000);
+    await createAccount(tester, 'Cash', Currency.usd, 0);
+    await pumpApp(tester, locale: const Locale('en'));
+
+    await tester.tap(find.byKey(const Key('quickAdd')));
+    await settle(tester);
+    await tester.tap(find.text('Transfer'));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('amountField')), '410');
+    await tester.tap(find.byKey(const Key('toAccountField')));
+    await settle(tester);
+    await tester.tap(find.text('Cash · USD').last);
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('receivedField')), '10');
+    await tester.tap(find.byKey(const Key('saveTransaction')));
+    await settle(tester);
+
+    final balances = {
+      for (final a in await real(
+        tester,
+        () => AccountsRepository(db).watchAllWithBalance().first,
+      ))
+        a.account.name: a.balance,
+    };
+    expect(balances['Card'], const Money(59000, Currency.uah));
+    expect(balances['Cash'], const Money(1000, Currency.usd));
+    expect(find.text('Card → Cash'), findsOneWidget);
+  });
+
+  testWidgets('app lock blocks content until unlocked', (tester) async {
+    await real(
+      tester,
+      () => SettingsRepository(db).setLockEnabled(enabled: true),
+    );
+    auth.succeed = false;
+    await pumpApp(tester, locale: const Locale('en'));
+    expect(find.text('Finances are locked'), findsOneWidget);
+    expect(auth.calls, 1);
+
+    auth.succeed = true;
+    await tester.tap(find.byKey(const Key('unlockButton')));
+    await settle(tester);
+    expect(find.text('Finances are locked'), findsNothing);
+    expect(find.text('Total balance'), findsNothing); // no accounts yet
+    expect(find.text('Overview'), findsOneWidget);
+  });
+
+  testWidgets('turning the lock on requires device authentication', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+
+    auth.supported = false;
+    await tester.tap(find.byKey(const Key('lockSwitch')));
+    await settle(tester);
+    expect(
+      (await real(tester, () => SettingsRepository(db).get())).pinEnabled,
+      isFalse,
+    );
+
+    auth.supported = true;
+    await tester.tap(find.byKey(const Key('lockSwitch')));
+    await settle(tester);
+    expect(
+      (await real(tester, () => SettingsRepository(db).get())).pinEnabled,
+      isTrue,
+    );
+    expect(find.text('Lock after'), findsOneWidget);
+  });
+
+  testWidgets('budget shows progress for the month', (tester) async {
+    final card = await createAccount(tester, 'Card', Currency.uah, 0);
+    await real(
+      tester,
+      () => TransactionsRepository(db).add(
+        type: TransactionType.expense,
+        accountId: card,
+        amount: const Money(85000, Currency.uah),
+        occurredAt: DateTime.now(),
+      ),
+    );
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    await tester.tap(find.text('Budgets'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('addBudget')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('budgetAmount')), '1000');
+    await tester.tap(find.byKey(const Key('saveBudget')));
+    await settle(tester);
+    expect(find.text('All expenses'), findsOneWidget);
+    expect(find.textContaining('150.00'), findsOneWidget); // left
+  });
+
+  testWidgets('dashboard reminds to back up', (tester) async {
+    await createAccount(tester, 'Card', Currency.uah, 0);
+    await pumpApp(tester, locale: const Locale('en'));
+    expect(find.byKey(const Key('backupReminder')), findsOneWidget);
+    await real(
+      tester,
+      () => SettingsRepository(db).markBackupDone(DateTime.now()),
+    );
+    await settle(tester);
+    expect(find.byKey(const Key('backupReminder')), findsNothing);
   });
 }

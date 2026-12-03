@@ -42,7 +42,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -52,7 +52,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -211,7 +211,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -221,7 +221,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -382,7 +382,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -392,7 +392,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -653,7 +653,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -663,7 +663,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -890,7 +890,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -900,7 +900,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -1053,7 +1053,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -1063,7 +1063,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -1197,7 +1197,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -1207,7 +1207,7 @@
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
-            "default_client_dart": "DateTime.now",
+            "default_client_dart": "nowUtc",
             "dsl_features": []
           },
           {
@@ -1268,6 +1268,36 @@
               "sqlite": "CHECK (\"pin_enabled\" IN (0, 1))"
             },
             "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "lock_timeout_seconds",
+            "getter_name": "lockTimeoutSeconds",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('60')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "last_backup_at",
+            "getter_name": "lastBackupAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "rates_updated_at",
+            "getter_name": "ratesUpdatedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
             "default_client_dart": null,
             "dsl_features": []
           }
@@ -1402,7 +1432,7 @@
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"settings\" (\"id\" TEXT NOT NULL, \"user_id\" TEXT NOT NULL DEFAULT 'local', \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"base_currency\" TEXT NOT NULL DEFAULT 'UAH', \"locale\" TEXT NULL, \"first_day_of_week\" INTEGER NOT NULL DEFAULT 1, \"pin_enabled\" INTEGER NOT NULL DEFAULT 0 CHECK (\"pin_enabled\" IN (0, 1)), PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"settings\" (\"id\" TEXT NOT NULL, \"user_id\" TEXT NOT NULL DEFAULT 'local', \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"base_currency\" TEXT NOT NULL DEFAULT 'UAH', \"locale\" TEXT NULL, \"first_day_of_week\" INTEGER NOT NULL DEFAULT 1, \"pin_enabled\" INTEGER NOT NULL DEFAULT 0 CHECK (\"pin_enabled\" IN (0, 1)), \"lock_timeout_seconds\" INTEGER NOT NULL DEFAULT 60, \"last_backup_at\" TEXT NULL, \"rates_updated_at\" TEXT NULL, PRIMARY KEY (\"id\"));"
         }
       ]
     },

@@ -39,7 +39,7 @@ class $AccountsTable extends Accounts
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -51,7 +51,7 @@ class $AccountsTable extends Accounts
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -795,7 +795,7 @@ class $CategoriesTable extends Categories
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -807,7 +807,7 @@ class $CategoriesTable extends Categories
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -1498,7 +1498,7 @@ class $RecurringRulesTable extends RecurringRules
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -1510,7 +1510,7 @@ class $RecurringRulesTable extends RecurringRules
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -2522,7 +2522,7 @@ class $TransactionsTable extends Transactions
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -2534,7 +2534,7 @@ class $TransactionsTable extends Transactions
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -3356,7 +3356,7 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -3368,7 +3368,7 @@ class $BudgetsTable extends Budgets with TableInfo<$BudgetsTable, BudgetRow> {
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -3978,7 +3978,7 @@ class $ExchangeRatesTable extends ExchangeRates
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -3990,7 +3990,7 @@ class $ExchangeRatesTable extends ExchangeRates
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -4590,7 +4590,7 @@ class $SettingsTable extends Settings
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
@@ -4602,7 +4602,7 @@ class $SettingsTable extends Settings
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
-    clientDefault: DateTime.now,
+    clientDefault: nowUtc,
   );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
@@ -4667,6 +4667,40 @@ class $SettingsTable extends Settings
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _lockTimeoutSecondsMeta =
+      const VerificationMeta('lockTimeoutSeconds');
+  @override
+  late final GeneratedColumn<int> lockTimeoutSeconds = GeneratedColumn<int>(
+    'lock_timeout_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(60),
+  );
+  static const VerificationMeta _lastBackupAtMeta = const VerificationMeta(
+    'lastBackupAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastBackupAt = GeneratedColumn<DateTime>(
+    'last_backup_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ratesUpdatedAtMeta = const VerificationMeta(
+    'ratesUpdatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> ratesUpdatedAt =
+      GeneratedColumn<DateTime>(
+        'rates_updated_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4678,6 +4712,9 @@ class $SettingsTable extends Settings
     locale,
     firstDayOfWeek,
     pinEnabled,
+    lockTimeoutSeconds,
+    lastBackupAt,
+    ratesUpdatedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4748,6 +4785,33 @@ class $SettingsTable extends Settings
         pinEnabled.isAcceptableOrUnknown(data['pin_enabled']!, _pinEnabledMeta),
       );
     }
+    if (data.containsKey('lock_timeout_seconds')) {
+      context.handle(
+        _lockTimeoutSecondsMeta,
+        lockTimeoutSeconds.isAcceptableOrUnknown(
+          data['lock_timeout_seconds']!,
+          _lockTimeoutSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_backup_at')) {
+      context.handle(
+        _lastBackupAtMeta,
+        lastBackupAt.isAcceptableOrUnknown(
+          data['last_backup_at']!,
+          _lastBackupAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('rates_updated_at')) {
+      context.handle(
+        _ratesUpdatedAtMeta,
+        ratesUpdatedAt.isAcceptableOrUnknown(
+          data['rates_updated_at']!,
+          _ratesUpdatedAtMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -4793,6 +4857,18 @@ class $SettingsTable extends Settings
         DriftSqlType.bool,
         data['${effectivePrefix}pin_enabled'],
       )!,
+      lockTimeoutSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lock_timeout_seconds'],
+      )!,
+      lastBackupAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_backup_at'],
+      ),
+      ratesUpdatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}rates_updated_at'],
+      ),
     );
   }
 
@@ -4815,7 +4891,14 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
 
   /// 1 = Monday … 7 = Sunday (ISO 8601).
   final int firstDayOfWeek;
+
+  /// App lock with biometrics or the device passcode.
   final bool pinEnabled;
+
+  /// How long the app may stay in the background before it locks again.
+  final int lockTimeoutSeconds;
+  final DateTime? lastBackupAt;
+  final DateTime? ratesUpdatedAt;
   const SettingsRow({
     required this.id,
     required this.userId,
@@ -4826,6 +4909,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     this.locale,
     required this.firstDayOfWeek,
     required this.pinEnabled,
+    required this.lockTimeoutSeconds,
+    this.lastBackupAt,
+    this.ratesUpdatedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4843,6 +4929,13 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     }
     map['first_day_of_week'] = Variable<int>(firstDayOfWeek);
     map['pin_enabled'] = Variable<bool>(pinEnabled);
+    map['lock_timeout_seconds'] = Variable<int>(lockTimeoutSeconds);
+    if (!nullToAbsent || lastBackupAt != null) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt);
+    }
+    if (!nullToAbsent || ratesUpdatedAt != null) {
+      map['rates_updated_at'] = Variable<DateTime>(ratesUpdatedAt);
+    }
     return map;
   }
 
@@ -4861,6 +4954,13 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           : Value(locale),
       firstDayOfWeek: Value(firstDayOfWeek),
       pinEnabled: Value(pinEnabled),
+      lockTimeoutSeconds: Value(lockTimeoutSeconds),
+      lastBackupAt: lastBackupAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastBackupAt),
+      ratesUpdatedAt: ratesUpdatedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ratesUpdatedAt),
     );
   }
 
@@ -4879,6 +4979,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       locale: serializer.fromJson<String?>(json['locale']),
       firstDayOfWeek: serializer.fromJson<int>(json['firstDayOfWeek']),
       pinEnabled: serializer.fromJson<bool>(json['pinEnabled']),
+      lockTimeoutSeconds: serializer.fromJson<int>(json['lockTimeoutSeconds']),
+      lastBackupAt: serializer.fromJson<DateTime?>(json['lastBackupAt']),
+      ratesUpdatedAt: serializer.fromJson<DateTime?>(json['ratesUpdatedAt']),
     );
   }
   @override
@@ -4894,6 +4997,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       'locale': serializer.toJson<String?>(locale),
       'firstDayOfWeek': serializer.toJson<int>(firstDayOfWeek),
       'pinEnabled': serializer.toJson<bool>(pinEnabled),
+      'lockTimeoutSeconds': serializer.toJson<int>(lockTimeoutSeconds),
+      'lastBackupAt': serializer.toJson<DateTime?>(lastBackupAt),
+      'ratesUpdatedAt': serializer.toJson<DateTime?>(ratesUpdatedAt),
     };
   }
 
@@ -4907,6 +5013,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     Value<String?> locale = const Value.absent(),
     int? firstDayOfWeek,
     bool? pinEnabled,
+    int? lockTimeoutSeconds,
+    Value<DateTime?> lastBackupAt = const Value.absent(),
+    Value<DateTime?> ratesUpdatedAt = const Value.absent(),
   }) => SettingsRow(
     id: id ?? this.id,
     userId: userId ?? this.userId,
@@ -4917,6 +5026,11 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     locale: locale.present ? locale.value : this.locale,
     firstDayOfWeek: firstDayOfWeek ?? this.firstDayOfWeek,
     pinEnabled: pinEnabled ?? this.pinEnabled,
+    lockTimeoutSeconds: lockTimeoutSeconds ?? this.lockTimeoutSeconds,
+    lastBackupAt: lastBackupAt.present ? lastBackupAt.value : this.lastBackupAt,
+    ratesUpdatedAt: ratesUpdatedAt.present
+        ? ratesUpdatedAt.value
+        : this.ratesUpdatedAt,
   );
   SettingsRow copyWithCompanion(SettingsCompanion data) {
     return SettingsRow(
@@ -4935,6 +5049,15 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       pinEnabled: data.pinEnabled.present
           ? data.pinEnabled.value
           : this.pinEnabled,
+      lockTimeoutSeconds: data.lockTimeoutSeconds.present
+          ? data.lockTimeoutSeconds.value
+          : this.lockTimeoutSeconds,
+      lastBackupAt: data.lastBackupAt.present
+          ? data.lastBackupAt.value
+          : this.lastBackupAt,
+      ratesUpdatedAt: data.ratesUpdatedAt.present
+          ? data.ratesUpdatedAt.value
+          : this.ratesUpdatedAt,
     );
   }
 
@@ -4949,7 +5072,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('baseCurrency: $baseCurrency, ')
           ..write('locale: $locale, ')
           ..write('firstDayOfWeek: $firstDayOfWeek, ')
-          ..write('pinEnabled: $pinEnabled')
+          ..write('pinEnabled: $pinEnabled, ')
+          ..write('lockTimeoutSeconds: $lockTimeoutSeconds, ')
+          ..write('lastBackupAt: $lastBackupAt, ')
+          ..write('ratesUpdatedAt: $ratesUpdatedAt')
           ..write(')'))
         .toString();
   }
@@ -4965,6 +5091,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     locale,
     firstDayOfWeek,
     pinEnabled,
+    lockTimeoutSeconds,
+    lastBackupAt,
+    ratesUpdatedAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -4978,7 +5107,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.baseCurrency == this.baseCurrency &&
           other.locale == this.locale &&
           other.firstDayOfWeek == this.firstDayOfWeek &&
-          other.pinEnabled == this.pinEnabled);
+          other.pinEnabled == this.pinEnabled &&
+          other.lockTimeoutSeconds == this.lockTimeoutSeconds &&
+          other.lastBackupAt == this.lastBackupAt &&
+          other.ratesUpdatedAt == this.ratesUpdatedAt);
 }
 
 class SettingsCompanion extends UpdateCompanion<SettingsRow> {
@@ -4991,6 +5123,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
   final Value<String?> locale;
   final Value<int> firstDayOfWeek;
   final Value<bool> pinEnabled;
+  final Value<int> lockTimeoutSeconds;
+  final Value<DateTime?> lastBackupAt;
+  final Value<DateTime?> ratesUpdatedAt;
   final Value<int> rowid;
   const SettingsCompanion({
     this.id = const Value.absent(),
@@ -5002,6 +5137,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     this.locale = const Value.absent(),
     this.firstDayOfWeek = const Value.absent(),
     this.pinEnabled = const Value.absent(),
+    this.lockTimeoutSeconds = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
+    this.ratesUpdatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SettingsCompanion.insert({
@@ -5014,6 +5152,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     this.locale = const Value.absent(),
     this.firstDayOfWeek = const Value.absent(),
     this.pinEnabled = const Value.absent(),
+    this.lockTimeoutSeconds = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
+    this.ratesUpdatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
@@ -5026,6 +5167,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     Expression<String>? locale,
     Expression<int>? firstDayOfWeek,
     Expression<bool>? pinEnabled,
+    Expression<int>? lockTimeoutSeconds,
+    Expression<DateTime>? lastBackupAt,
+    Expression<DateTime>? ratesUpdatedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5038,6 +5182,10 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
       if (locale != null) 'locale': locale,
       if (firstDayOfWeek != null) 'first_day_of_week': firstDayOfWeek,
       if (pinEnabled != null) 'pin_enabled': pinEnabled,
+      if (lockTimeoutSeconds != null)
+        'lock_timeout_seconds': lockTimeoutSeconds,
+      if (lastBackupAt != null) 'last_backup_at': lastBackupAt,
+      if (ratesUpdatedAt != null) 'rates_updated_at': ratesUpdatedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5052,6 +5200,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     Value<String?>? locale,
     Value<int>? firstDayOfWeek,
     Value<bool>? pinEnabled,
+    Value<int>? lockTimeoutSeconds,
+    Value<DateTime?>? lastBackupAt,
+    Value<DateTime?>? ratesUpdatedAt,
     Value<int>? rowid,
   }) {
     return SettingsCompanion(
@@ -5064,6 +5215,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
       locale: locale ?? this.locale,
       firstDayOfWeek: firstDayOfWeek ?? this.firstDayOfWeek,
       pinEnabled: pinEnabled ?? this.pinEnabled,
+      lockTimeoutSeconds: lockTimeoutSeconds ?? this.lockTimeoutSeconds,
+      lastBackupAt: lastBackupAt ?? this.lastBackupAt,
+      ratesUpdatedAt: ratesUpdatedAt ?? this.ratesUpdatedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5098,6 +5252,15 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
     if (pinEnabled.present) {
       map['pin_enabled'] = Variable<bool>(pinEnabled.value);
     }
+    if (lockTimeoutSeconds.present) {
+      map['lock_timeout_seconds'] = Variable<int>(lockTimeoutSeconds.value);
+    }
+    if (lastBackupAt.present) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt.value);
+    }
+    if (ratesUpdatedAt.present) {
+      map['rates_updated_at'] = Variable<DateTime>(ratesUpdatedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5116,6 +5279,9 @@ class SettingsCompanion extends UpdateCompanion<SettingsRow> {
           ..write('locale: $locale, ')
           ..write('firstDayOfWeek: $firstDayOfWeek, ')
           ..write('pinEnabled: $pinEnabled, ')
+          ..write('lockTimeoutSeconds: $lockTimeoutSeconds, ')
+          ..write('lastBackupAt: $lastBackupAt, ')
+          ..write('ratesUpdatedAt: $ratesUpdatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8621,6 +8787,9 @@ typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   Value<String?> locale,
   Value<int> firstDayOfWeek,
   Value<bool> pinEnabled,
+  Value<int> lockTimeoutSeconds,
+  Value<DateTime?> lastBackupAt,
+  Value<DateTime?> ratesUpdatedAt,
   Value<int> rowid,
 });
 typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
@@ -8633,6 +8802,9 @@ typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<String?> locale,
   Value<int> firstDayOfWeek,
   Value<bool> pinEnabled,
+  Value<int> lockTimeoutSeconds,
+  Value<DateTime?> lastBackupAt,
+  Value<DateTime?> ratesUpdatedAt,
   Value<int> rowid,
 });
 
@@ -8687,6 +8859,21 @@ class $$SettingsTableFilterComposer
 
   ColumnFilters<bool> get pinEnabled => $composableBuilder(
     column: $table.pinEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lockTimeoutSeconds => $composableBuilder(
+    column: $table.lockTimeoutSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastBackupAt => $composableBuilder(
+    column: $table.lastBackupAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get ratesUpdatedAt => $composableBuilder(
+    column: $table.ratesUpdatedAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -8744,6 +8931,21 @@ class $$SettingsTableOrderingComposer
     column: $table.pinEnabled,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get lockTimeoutSeconds => $composableBuilder(
+    column: $table.lockTimeoutSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastBackupAt => $composableBuilder(
+    column: $table.lastBackupAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get ratesUpdatedAt => $composableBuilder(
+    column: $table.ratesUpdatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsTableAnnotationComposer
@@ -8785,6 +8987,21 @@ class $$SettingsTableAnnotationComposer
 
   GeneratedColumn<bool> get pinEnabled => $composableBuilder(
     column: $table.pinEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lockTimeoutSeconds => $composableBuilder(
+    column: $table.lockTimeoutSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastBackupAt => $composableBuilder(
+    column: $table.lastBackupAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get ratesUpdatedAt => $composableBuilder(
+    column: $table.ratesUpdatedAt,
     builder: (column) => column,
   );
 }
@@ -8829,6 +9046,9 @@ class $$SettingsTableTableManager
                 Value<String?> locale = const Value.absent(),
                 Value<int> firstDayOfWeek = const Value.absent(),
                 Value<bool> pinEnabled = const Value.absent(),
+                Value<int> lockTimeoutSeconds = const Value.absent(),
+                Value<DateTime?> lastBackupAt = const Value.absent(),
+                Value<DateTime?> ratesUpdatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettingsCompanion(
                 id: id,
@@ -8840,6 +9060,9 @@ class $$SettingsTableTableManager
                 locale: locale,
                 firstDayOfWeek: firstDayOfWeek,
                 pinEnabled: pinEnabled,
+                lockTimeoutSeconds: lockTimeoutSeconds,
+                lastBackupAt: lastBackupAt,
+                ratesUpdatedAt: ratesUpdatedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -8853,6 +9076,9 @@ class $$SettingsTableTableManager
                 Value<String?> locale = const Value.absent(),
                 Value<int> firstDayOfWeek = const Value.absent(),
                 Value<bool> pinEnabled = const Value.absent(),
+                Value<int> lockTimeoutSeconds = const Value.absent(),
+                Value<DateTime?> lastBackupAt = const Value.absent(),
+                Value<DateTime?> ratesUpdatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettingsCompanion.insert(
                 id: id,
@@ -8864,6 +9090,9 @@ class $$SettingsTableTableManager
                 locale: locale,
                 firstDayOfWeek: firstDayOfWeek,
                 pinEnabled: pinEnabled,
+                lockTimeoutSeconds: lockTimeoutSeconds,
+                lastBackupAt: lastBackupAt,
+                ratesUpdatedAt: ratesUpdatedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

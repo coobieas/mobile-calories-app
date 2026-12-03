@@ -18,3 +18,5 @@ linter:
     public_member_api_docs: false
     # Long SQL strings and seed tables read better unwrapped.
     lines_longer_than_80_chars: false
+    # Riverpod provider types are long and add nothing over the initializer.
+    specify_nonobvious_property_types: false

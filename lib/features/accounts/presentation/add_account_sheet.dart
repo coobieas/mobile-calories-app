@@ -2,6 +2,7 @@ import 'package:finance_app/core/db/tables.dart';
 import 'package:finance_app/core/money/currency.dart';
 import 'package:finance_app/core/money/money.dart';
 import 'package:finance_app/features/accounts/data/accounts_repository.dart';
+import 'package:finance_app/features/settings/data/settings_repository.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +28,7 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
   final _name = TextEditingController();
   final _balance = TextEditingController(text: '0');
   AccountType _type = AccountType.card;
-  Currency _currency = Currency.uah;
+  late Currency _currency = ref.read(baseCurrencyProvider);
   bool _saving = false;
 
   @override
@@ -47,12 +48,20 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
             name: _name.text,
             type: _type,
             initialBalance: Money.tryParse(_balance.text, _currency)!,
+            icon: _iconFor(_type),
           );
       if (mounted) Navigator.of(context).pop();
     } finally {
       if (mounted) setState(() => _saving = false);
     }
   }
+
+  String _iconFor(AccountType type) => switch (type) {
+    AccountType.cash => 'payments',
+    AccountType.card => 'credit_card',
+    AccountType.bank => 'account_balance',
+    AccountType.savings => 'savings',
+  };
 
   String _typeLabel(AppLocalizations l10n, AccountType type) => switch (type) {
     AccountType.cash => l10n.accountTypeCash,
@@ -92,14 +101,16 @@ class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
                   (v == null || v.trim().isEmpty) ? l10n.requiredField : null,
             ),
             const SizedBox(height: 12),
-            SegmentedButton<AccountType>(
-              segments: [
+            Wrap(
+              spacing: 8,
+              children: [
                 for (final t in AccountType.values)
-                  ButtonSegment(value: t, label: Text(_typeLabel(l10n, t))),
+                  ChoiceChip(
+                    label: Text(_typeLabel(l10n, t)),
+                    selected: _type == t,
+                    onSelected: (_) => setState(() => _type = t),
+                  ),
               ],
-              selected: {_type},
-              onSelectionChanged: (s) => setState(() => _type = s.first),
-              showSelectedIcon: false,
             ),
             const SizedBox(height: 12),
             Row(
