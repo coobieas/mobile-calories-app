@@ -95,7 +95,7 @@ Future<void> seed(AppDatabase db) async {
   await tx.add(
     type: TransactionType.income,
     accountId: card,
-    amount: Money(5600000, uah),
+    amount: const Money(5600000, uah),
     occurredAt: day(0, 1, 10),
     categoryId: cat('salary'),
   );
@@ -121,7 +121,7 @@ Future<void> seed(AppDatabase db) async {
   await tx.addTransfer(
     fromAccountId: card,
     toAccountId: usd,
-    sent: Money(830000, uah),
+    sent: const Money(830000, uah),
     received: const Money(20000, Currency.usd),
     occurredAt: day(0, 1, 15),
   );
@@ -139,13 +139,19 @@ Future<void> seed(AppDatabase db) async {
   await SettingsRepository(db).markBackupDone(nowUtc());
 
   final budgets = BudgetsRepository(db);
-  await budgets.create(limit: Money(800000, uah), categoryId: cat('food'));
-  await budgets.create(limit: Money(250000, uah), categoryId: cat('cafe'));
   await budgets.create(
-    limit: Money(120000, uah),
+    limit: const Money(800000, uah),
+    categoryId: cat('food'),
+  );
+  await budgets.create(
+    limit: const Money(250000, uah),
+    categoryId: cat('cafe'),
+  );
+  await budgets.create(
+    limit: const Money(120000, uah),
     categoryId: cat('entertainment'),
   );
-  await budgets.create(limit: Money(3000000, uah));
+  await budgets.create(limit: const Money(3000000, uah));
 }
 
 void main() {
