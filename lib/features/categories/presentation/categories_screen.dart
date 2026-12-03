@@ -31,6 +31,8 @@ class CategoriesScreen extends ConsumerWidget {
             ),
           ),
           floatingActionButton: FloatingActionButton(
+            // Tabs stay alive in the shell, so default hero tags would clash.
+            heroTag: null,
             key: const Key('addCategory'),
             tooltip: l10n.addCategory,
             onPressed: () {

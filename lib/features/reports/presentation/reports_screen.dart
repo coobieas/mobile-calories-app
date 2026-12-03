@@ -135,23 +135,28 @@ class _TotalsCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final colors = Theme.of(context).colorScheme;
     Widget cell(String label, Money value, Color? color) => Expanded(
-      child: Column(
-        children: [
-          Text(label, style: Theme.of(context).textTheme.labelMedium),
-          const SizedBox(height: 4),
-          FittedBox(
-            child: Text(
-              value.format(locale: locale),
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(color: color),
+      child: Padding(
+        // Keeps a gap between neighbours when large amounts are scaled down.
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Column(
+          children: [
+            Text(label, style: Theme.of(context).textTheme.labelMedium),
+            const SizedBox(height: 4),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value.format(locale: locale),
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: color),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
         child: Row(
           children: [
             cell(l10n.income, totals.income, colors.primary),

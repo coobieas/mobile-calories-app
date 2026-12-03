@@ -46,6 +46,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        // Tabs stay alive in the shell, so default hero tags would clash.
+        heroTag: null,
         key: const Key('addTransaction'),
         tooltip: l10n.transactionsAdd,
         onPressed: () => context.push(Routes.newTransaction),

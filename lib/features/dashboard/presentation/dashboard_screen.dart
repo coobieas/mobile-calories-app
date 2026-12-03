@@ -37,6 +37,8 @@ class DashboardScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
       floatingActionButton: FloatingActionButton.extended(
+        // Tabs stay alive in the shell, so default hero tags would clash.
+        heroTag: null,
         key: const Key('quickAdd'),
         onPressed: () => context.push(Routes.newTransaction),
         icon: const Icon(Icons.add),

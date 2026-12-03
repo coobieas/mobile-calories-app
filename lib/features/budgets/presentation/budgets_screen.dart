@@ -24,6 +24,8 @@ class BudgetsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.budgets)),
       floatingActionButton: FloatingActionButton(
+        // Tabs stay alive in the shell, so default hero tags would clash.
+        heroTag: null,
         key: const Key('addBudget'),
         tooltip: l10n.addBudget,
         onPressed: () => showBudgetEditor(context),

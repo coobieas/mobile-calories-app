@@ -32,6 +32,8 @@ class AccountsScreen extends ConsumerWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
+        // Tabs stay alive in the shell, so default hero tags would clash.
+        heroTag: null,
         onPressed: () => showAddAccountSheet(context),
         icon: const Icon(Icons.add),
         label: Text(l10n.accountsAdd),
