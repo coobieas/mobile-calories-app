@@ -45,8 +45,13 @@ class _LockGateState extends ConsumerState<LockGate> {
     super.dispose();
   }
 
+  /// True while any system auth prompt is shown, including the one the
+  /// settings screen opens when the lock is switched on.
+  bool get _systemPrompt =>
+      _authenticating || ref.read(deviceAuthenticatorProvider).isAuthenticating;
+
   void _markBackground() {
-    if (_authenticating) return;
+    if (_systemPrompt) return;
     _backgroundedAt ??= DateTime.now();
   }
 
@@ -55,7 +60,7 @@ class _LockGateState extends ConsumerState<LockGate> {
     final since = _backgroundedAt;
     _backgroundedAt = null;
     var lock = _locked;
-    if (!_authenticating &&
+    if (!_systemPrompt &&
         settings != null &&
         settings.pinEnabled &&
         since != null &&

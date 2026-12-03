@@ -10,37 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Finance';
-
-  @override
-  String get navDashboard => 'Overview';
-
-  @override
-  String get navTransactions => 'Transactions';
-
-  @override
-  String get navAccounts => 'Accounts';
-
-  @override
-  String get navReports => 'Reports';
-
-  @override
-  String get navSettings => 'Settings';
-
-  @override
-  String get dashboardTotal => 'Total balance';
-
-  @override
-  String get dashboardRecent => 'Recent transactions';
-
-  @override
-  String get accountsEmpty => 'No accounts yet. Add your first one.';
-
-  @override
-  String get accountsAdd => 'Add account';
-
-  @override
-  String get accountName => 'Name';
+  String get account => 'Account';
 
   @override
   String get accountCurrency => 'Currency';
@@ -49,64 +19,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountInitialBalance => 'Initial balance';
 
   @override
-  String get accountTypeCash => 'Cash';
-
-  @override
-  String get accountTypeCard => 'Card';
+  String get accountName => 'Name';
 
   @override
   String get accountTypeBank => 'Bank account';
 
   @override
+  String get accountTypeCard => 'Card';
+
+  @override
+  String get accountTypeCash => 'Cash';
+
+  @override
   String get accountTypeSavings => 'Savings';
 
   @override
-  String get transactionsEmpty => 'No transactions yet.';
+  String get accountsAdd => 'Add account';
 
   @override
-  String get transfer => 'Transfer';
-
-  @override
-  String get settingsBaseCurrency => 'Main currency';
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get invalidAmount => 'Enter a valid amount';
-
-  @override
-  String get requiredField => 'Required';
-
-  @override
-  String get errorGeneric => 'Something went wrong';
-
-  @override
-  String get transactionsAdd => 'Add transaction';
-
-  @override
-  String get income => 'Income';
-
-  @override
-  String get expense => 'Expense';
-
-  @override
-  String get amount => 'Amount';
-
-  @override
-  String get account => 'Account';
-
-  @override
-  String get category => 'Category';
-
-  @override
-  String get note => 'Note';
-
-  @override
-  String get needAccountFirst => 'Add an account first';
+  String get accountsEmpty => 'No accounts yet. Add your first one.';
 
   @override
   String get addBudget => 'Add budget';
@@ -121,10 +52,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allExpenses => 'All expenses';
 
   @override
+  String get amount => 'Amount';
+
+  @override
   String get appLock => 'App lock';
 
   @override
   String get appLockHint => 'Fingerprint, face or device passcode';
+
+  @override
+  String get appTitle => 'Finance';
 
   @override
   String get appVersion => 'Version';
@@ -185,6 +122,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String budgetUsedPercent(int percent) {
+    return '$percent% used';
+  }
+
+  @override
   String get budgets => 'Budgets';
 
   @override
@@ -192,7 +134,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'No budgets yet. Set a monthly limit for a category or all expenses.';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
   String get categories => 'Categories';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String colorOption(int index) {
+    return 'Colour $index';
+  }
 
   @override
   String get createBackup => 'Create backup';
@@ -202,6 +155,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvType => 'Type';
+
+  @override
+  String get dashboardRecent => 'Recent transactions';
+
+  @override
+  String get dashboardTotal => 'Total balance';
 
   @override
   String get delete => 'Delete';
@@ -229,7 +188,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editTransaction => 'Edit transaction';
 
   @override
+  String get errorGeneric => 'Something went wrong';
+
+  @override
   String get exchangeRates => 'Exchange rates';
+
+  @override
+  String get expense => 'Expense';
 
   @override
   String get expensesByCategory => 'Expenses by category';
@@ -244,7 +209,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fromAccount => 'From account';
 
   @override
+  String get income => 'Income';
+
+  @override
   String get incomeVsExpenses => 'Income and expenses by month';
+
+  @override
+  String get invalidAmount => 'Enter a valid amount';
 
   @override
   String get lockAfter => 'Lock after';
@@ -286,10 +257,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthlyLimit => 'Monthly limit';
 
   @override
+  String get navAccounts => 'Accounts';
+
+  @override
+  String get navDashboard => 'Overview';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get navTransactions => 'Transactions';
+
+  @override
+  String get needAccountFirst => 'Add an account first';
+
+  @override
   String get net => 'Balance';
 
   @override
   String get noExpenses => 'No expenses this month';
+
+  @override
+  String get note => 'Note';
 
   @override
   String get ok => 'OK';
@@ -350,6 +342,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rename => 'Rename';
 
   @override
+  String get requiredField => 'Required';
+
+  @override
   String get restore => 'Restore';
 
   @override
@@ -376,7 +371,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreWrongPassword => 'Wrong password';
 
   @override
+  String get save => 'Save';
+
+  @override
   String get settingsAbout => 'About';
+
+  @override
+  String get settingsBaseCurrency => 'Main currency';
 
   @override
   String get settingsData => 'Data';
@@ -392,6 +393,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get toAccount => 'To account';
+
+  @override
+  String get transactionsAdd => 'Add transaction';
+
+  @override
+  String get transactionsEmpty => 'No transactions yet.';
+
+  @override
+  String get transfer => 'Transfer';
 
   @override
   String get uncategorized => 'No category';

@@ -1,3 +1,4 @@
+import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/money/money.dart';
 import 'package:finance_app/features/transactions/domain/transaction_details.dart';
 import 'package:intl/intl.dart';
@@ -99,7 +100,10 @@ String buildTransactionsCsv(
     line([
       date,
       item.accountName,
-      item.category?.name ?? '',
+      if (item.category == null)
+        ''
+      else
+        categoryDisplayName(item.category!, locale.split(RegExp('[-_]')).first),
       if (item.isIncome) headers.income else headers.expense,
       amount(money, negative: !item.isIncome),
       money.currency.code,

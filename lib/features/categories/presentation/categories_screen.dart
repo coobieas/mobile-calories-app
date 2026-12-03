@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:finance_app/core/db/app_database.dart';
+import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/db/tables.dart';
 import 'package:finance_app/core/widgets/async_value_view.dart';
 import 'package:finance_app/core/widgets/category_icons.dart';
@@ -99,7 +100,9 @@ class _CategoryList extends ConsumerWidget {
     return ListTile(
       contentPadding: EdgeInsets.only(left: indent ? 56 : 16, right: 8),
       leading: Icon(iconByName(c.icon), color: color),
-      title: Text(c.name),
+      title: Text(
+        categoryDisplayName(c, Localizations.localeOf(context).languageCode),
+      ),
       onTap: () => showCategoryEditor(context, kind: c.kind, existing: c),
       trailing: PopupMenuButton<String>(
         onSelected: (value) async {
@@ -226,22 +229,33 @@ class _CategoryEditorState extends ConsumerState<_CategoryEditor> {
               ),
               const SizedBox(height: 12),
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
                 children: [
-                  for (final c in categoryColors)
-                    GestureDetector(
-                      onTap: () => setState(() => _color = c),
-                      child: CircleAvatar(
-                        radius: 14,
-                        backgroundColor: Color(c),
-                        child: c == _color
-                            ? const Icon(
-                                Icons.check,
-                                size: 16,
-                                color: Colors.white,
-                              )
-                            : null,
+                  for (final (i, c) in categoryColors.indexed)
+                    Semantics(
+                      button: true,
+                      selected: c == _color,
+                      label: l10n.colorOption(i + 1),
+                      excludeSemantics: true,
+                      child: InkResponse(
+                        onTap: () => setState(() => _color = c),
+                        radius: 24,
+                        // 48 dp touch target around a 28 dp swatch.
+                        child: SizedBox.square(
+                          dimension: 48,
+                          child: Center(
+                            child: CircleAvatar(
+                              radius: 14,
+                              backgroundColor: Color(c),
+                              child: c == _color
+                                  ? const Icon(
+                                      Icons.check,
+                                      size: 16,
+                                      color: Colors.white,
+                                    )
+                                  : null,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                 ],

@@ -171,6 +171,61 @@ void main() {
     );
   });
 
+  test(
+    'a backup with broken references leaves current data untouched',
+    () async {
+      await seed(source);
+      // Simulate a damaged backup: an operation pointing to a missing account.
+      await source.customStatement('PRAGMA foreign_keys = OFF');
+      await source.customStatement(
+        'INSERT INTO transactions (id, user_id, created_at, updated_at, type, '
+        "account_id, amount_minor, currency, occurred_at) VALUES ('orphan', "
+        "'local', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', "
+        "'expense', 'missing-account', 100, 'UAH', '2026-12-01T00:00:00.000Z')",
+      );
+      final bytes = await service(source).create('pw');
+
+      await AccountsRepository(target).create(
+        name: 'Keep me',
+        type: AccountType.cash,
+        initialBalance: const Money(1, Currency.uah),
+      );
+      await expectLater(
+        service(target).restore(bytes, 'pw'),
+        throwsA(
+          isA<BackupException>().having(
+            (e) => e.error,
+            'error',
+            BackupError.invalidFile,
+          ),
+        ),
+      );
+      final names = [
+        for (final a in await target.select(target.accounts).get()) a.name,
+      ];
+      expect(names, ['Keep me']);
+    },
+  );
+
+  test('a backup with an unknown currency is rejected', () async {
+    await source.customStatement(
+      'INSERT INTO accounts (id, user_id, created_at, updated_at, name, type, '
+      "currency) VALUES ('x', 'local', '2026-12-01T00:00:00.000Z', "
+      "'2026-12-01T00:00:00.000Z', 'Odd', 'cash', 'XYZ')",
+    );
+    final bytes = await service(source).create('pw');
+    await expectLater(
+      service(target).restore(bytes, 'pw'),
+      throwsA(
+        isA<BackupException>().having(
+          (e) => e.error,
+          'error',
+          BackupError.invalidFile,
+        ),
+      ),
+    );
+  });
+
   test('empty password is not allowed', () {
     expect(() => service(source).create(''), throwsArgumentError);
   });

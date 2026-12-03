@@ -1,4 +1,5 @@
 import 'package:finance_app/app/router.dart';
+import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/widgets/category_icons.dart';
 import 'package:finance_app/features/transactions/domain/transaction_details.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
@@ -27,7 +28,10 @@ class TransactionTile extends StatelessWidget {
       title = '${item.accountName} → ${item.counterpartAccountName ?? '?'}';
       icon = Icons.swap_horiz;
     } else {
-      title = category?.name ?? (item.isIncome ? l10n.income : l10n.expense);
+      final language = Localizations.localeOf(context).languageCode;
+      title = category != null
+          ? categoryDisplayName(category, language)
+          : (item.isIncome ? l10n.income : l10n.expense);
       icon = category == null
           ? (item.isIncome ? Icons.arrow_downward : Icons.arrow_upward)
           : iconByName(category.icon);
@@ -40,8 +44,11 @@ class TransactionTile extends StatelessWidget {
       ?note,
     ].join(' · ');
 
+    // Income gets an explicit "+" so the direction does not rely on colour.
     final amount = item.isTransfer
         ? item.amount.format(locale: locale)
+        : item.isIncome
+        ? '+${item.amount.format(locale: locale)}'
         : item.signedAmount.format(locale: locale);
     final received = item.counterpartAmount;
     final showReceived =

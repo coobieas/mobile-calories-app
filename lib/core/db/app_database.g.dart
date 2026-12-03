@@ -5310,6 +5310,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_transactions_category',
     'CREATE INDEX idx_transactions_category ON transactions (category_id)',
   );
+  late final Index idxTransactionsDate = Index(
+    'idx_transactions_date',
+    'CREATE INDEX idx_transactions_date ON transactions (occurred_at)',
+  );
+  late final Index idxTransactionsTransfer = Index(
+    'idx_transactions_transfer',
+    'CREATE INDEX idx_transactions_transfer ON transactions (transfer_group_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5325,6 +5333,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxTransactionsUserDate,
     idxTransactionsAccount,
     idxTransactionsCategory,
+    idxTransactionsDate,
+    idxTransactionsTransfer,
   ];
   @override
   DriftDatabaseOptions get options =>

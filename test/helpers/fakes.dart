@@ -14,6 +14,9 @@ class FakeAuthenticator implements DeviceAuthenticator {
   int calls = 0;
 
   @override
+  bool isAuthenticating = false;
+
+  @override
   Future<bool> isSupported() async => supported;
 
   @override

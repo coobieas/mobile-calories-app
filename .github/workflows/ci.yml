@@ -39,6 +39,11 @@ jobs:
             exit 1
           }
 
+      - name: Check database schema snapshot
+        # Fails when tables changed without bumping schemaVersion; bump it,
+        # add a migration step and commit the new drift_schemas/ snapshot.
+        run: dart run drift_dev make-migrations
+
       - name: Format
         run: dart format --output=none --set-exit-if-changed lib test
 

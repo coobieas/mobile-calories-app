@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/money/money.dart';
 import 'package:finance_app/core/utils/async_combine.dart';
 import 'package:finance_app/core/utils/dates.dart';
@@ -207,7 +208,14 @@ class _CategoryPie extends StatelessWidget {
               iconByName(items[i].category?.icon),
               color: colorOf(i),
             ),
-            title: Text(items[i].category?.name ?? l10n.uncategorized),
+            title: Text(
+              items[i].category == null
+                  ? l10n.uncategorized
+                  : categoryDisplayName(
+                      items[i].category!,
+                      Localizations.localeOf(context).languageCode,
+                    ),
+            ),
             subtitle: Text(
               NumberFormat.percentPattern(locale)
                   .format(total == 0 ? 0 : items[i].total.minor / total),

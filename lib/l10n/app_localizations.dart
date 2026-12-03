@@ -98,71 +98,11 @@ abstract class AppLocalizations {
     Locale('ru'),
   ];
 
-  /// No description provided for @appTitle.
+  /// No description provided for @account.
   ///
   /// In en, this message translates to:
-  /// **'Finance'**
-  String get appTitle;
-
-  /// No description provided for @navDashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get navDashboard;
-
-  /// No description provided for @navTransactions.
-  ///
-  /// In en, this message translates to:
-  /// **'Transactions'**
-  String get navTransactions;
-
-  /// No description provided for @navAccounts.
-  ///
-  /// In en, this message translates to:
-  /// **'Accounts'**
-  String get navAccounts;
-
-  /// No description provided for @navReports.
-  ///
-  /// In en, this message translates to:
-  /// **'Reports'**
-  String get navReports;
-
-  /// No description provided for @navSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get navSettings;
-
-  /// No description provided for @dashboardTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total balance'**
-  String get dashboardTotal;
-
-  /// No description provided for @dashboardRecent.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent transactions'**
-  String get dashboardRecent;
-
-  /// No description provided for @accountsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No accounts yet. Add your first one.'**
-  String get accountsEmpty;
-
-  /// No description provided for @accountsAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add account'**
-  String get accountsAdd;
-
-  /// No description provided for @accountName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get accountName;
+  /// **'Account'**
+  String get account;
 
   /// No description provided for @accountCurrency.
   ///
@@ -176,17 +116,11 @@ abstract class AppLocalizations {
   /// **'Initial balance'**
   String get accountInitialBalance;
 
-  /// No description provided for @accountTypeCash.
+  /// No description provided for @accountName.
   ///
   /// In en, this message translates to:
-  /// **'Cash'**
-  String get accountTypeCash;
-
-  /// No description provided for @accountTypeCard.
-  ///
-  /// In en, this message translates to:
-  /// **'Card'**
-  String get accountTypeCard;
+  /// **'Name'**
+  String get accountName;
 
   /// No description provided for @accountTypeBank.
   ///
@@ -194,107 +128,35 @@ abstract class AppLocalizations {
   /// **'Bank account'**
   String get accountTypeBank;
 
+  /// No description provided for @accountTypeCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get accountTypeCard;
+
+  /// No description provided for @accountTypeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get accountTypeCash;
+
   /// No description provided for @accountTypeSavings.
   ///
   /// In en, this message translates to:
   /// **'Savings'**
   String get accountTypeSavings;
 
-  /// No description provided for @transactionsEmpty.
+  /// No description provided for @accountsAdd.
   ///
   /// In en, this message translates to:
-  /// **'No transactions yet.'**
-  String get transactionsEmpty;
+  /// **'Add account'**
+  String get accountsAdd;
 
-  /// No description provided for @transfer.
+  /// No description provided for @accountsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Transfer'**
-  String get transfer;
-
-  /// No description provided for @settingsBaseCurrency.
-  ///
-  /// In en, this message translates to:
-  /// **'Main currency'**
-  String get settingsBaseCurrency;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
-  /// No description provided for @invalidAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid amount'**
-  String get invalidAmount;
-
-  /// No description provided for @requiredField.
-  ///
-  /// In en, this message translates to:
-  /// **'Required'**
-  String get requiredField;
-
-  /// No description provided for @errorGeneric.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong'**
-  String get errorGeneric;
-
-  /// No description provided for @transactionsAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add transaction'**
-  String get transactionsAdd;
-
-  /// No description provided for @income.
-  ///
-  /// In en, this message translates to:
-  /// **'Income'**
-  String get income;
-
-  /// No description provided for @expense.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense'**
-  String get expense;
-
-  /// No description provided for @amount.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get amount;
-
-  /// No description provided for @account.
-  ///
-  /// In en, this message translates to:
-  /// **'Account'**
-  String get account;
-
-  /// No description provided for @category.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get category;
-
-  /// No description provided for @note.
-  ///
-  /// In en, this message translates to:
-  /// **'Note'**
-  String get note;
-
-  /// No description provided for @needAccountFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Add an account first'**
-  String get needAccountFirst;
+  /// **'No accounts yet. Add your first one.'**
+  String get accountsEmpty;
 
   /// No description provided for @addBudget.
   ///
@@ -320,6 +182,12 @@ abstract class AppLocalizations {
   /// **'All expenses'**
   String get allExpenses;
 
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
   /// No description provided for @appLock.
   ///
   /// In en, this message translates to:
@@ -331,6 +199,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fingerprint, face or device passcode'**
   String get appLockHint;
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get appTitle;
 
   /// No description provided for @appVersion.
   ///
@@ -428,6 +302,12 @@ abstract class AppLocalizations {
   /// **'Over by {amount}'**
   String budgetOver(String amount);
 
+  /// No description provided for @budgetUsedPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% used'**
+  String budgetUsedPercent(int percent);
+
   /// No description provided for @budgets.
   ///
   /// In en, this message translates to:
@@ -440,11 +320,29 @@ abstract class AppLocalizations {
   /// **'No budgets yet. Set a monthly limit for a category or all expenses.'**
   String get budgetsEmpty;
 
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
   /// No description provided for @categories.
   ///
   /// In en, this message translates to:
   /// **'Categories'**
   String get categories;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @colorOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {index}'**
+  String colorOption(int index);
 
   /// No description provided for @createBackup.
   ///
@@ -463,6 +361,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Type'**
   String get csvType;
+
+  /// No description provided for @dashboardRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get dashboardRecent;
+
+  /// No description provided for @dashboardTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total balance'**
+  String get dashboardTotal;
 
   /// No description provided for @delete.
   ///
@@ -512,11 +422,23 @@ abstract class AppLocalizations {
   /// **'Edit transaction'**
   String get editTransaction;
 
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorGeneric;
+
   /// No description provided for @exchangeRates.
   ///
   /// In en, this message translates to:
   /// **'Exchange rates'**
   String get exchangeRates;
+
+  /// No description provided for @expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expense;
 
   /// No description provided for @expensesByCategory.
   ///
@@ -542,11 +464,23 @@ abstract class AppLocalizations {
   /// **'From account'**
   String get fromAccount;
 
+  /// No description provided for @income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get income;
+
   /// No description provided for @incomeVsExpenses.
   ///
   /// In en, this message translates to:
   /// **'Income and expenses by month'**
   String get incomeVsExpenses;
+
+  /// No description provided for @invalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get invalidAmount;
 
   /// No description provided for @lockAfter.
   ///
@@ -620,6 +554,42 @@ abstract class AppLocalizations {
   /// **'Monthly limit'**
   String get monthlyLimit;
 
+  /// No description provided for @navAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get navAccounts;
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get navDashboard;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @navTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get navTransactions;
+
+  /// No description provided for @needAccountFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account first'**
+  String get needAccountFirst;
+
   /// No description provided for @net.
   ///
   /// In en, this message translates to:
@@ -631,6 +601,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No expenses this month'**
   String get noExpenses;
+
+  /// No description provided for @note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get note;
 
   /// No description provided for @ok.
   ///
@@ -734,6 +710,12 @@ abstract class AppLocalizations {
   /// **'Rename'**
   String get rename;
 
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get requiredField;
+
   /// No description provided for @restore.
   ///
   /// In en, this message translates to:
@@ -782,11 +764,23 @@ abstract class AppLocalizations {
   /// **'Wrong password'**
   String get restoreWrongPassword;
 
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
   /// No description provided for @settingsAbout.
   ///
   /// In en, this message translates to:
   /// **'About'**
   String get settingsAbout;
+
+  /// No description provided for @settingsBaseCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Main currency'**
+  String get settingsBaseCurrency;
 
   /// No description provided for @settingsData.
   ///
@@ -817,6 +811,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To account'**
   String get toAccount;
+
+  /// No description provided for @transactionsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get transactionsAdd;
+
+  /// No description provided for @transactionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet.'**
+  String get transactionsEmpty;
+
+  /// No description provided for @transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transfer;
 
   /// No description provided for @uncategorized.
   ///

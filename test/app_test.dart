@@ -121,17 +121,17 @@ void main() {
     await tester.tap(find.byKey(const Key('quickAdd')));
     await settle(tester);
     await tester.enterText(find.byKey(const Key('amountField')), '250');
-    await tester.tap(find.text('Продукты'));
-    await tester.enterText(find.byKey(const Key('noteField')), 'Groceries');
+    await tester.tap(find.text('Groceries'));
+    await tester.enterText(find.byKey(const Key('noteField')), 'Weekly shop');
     await tester.tap(find.byKey(const Key('saveTransaction')));
     await settle(tester);
 
     // Back on the dashboard: balance and recent list updated.
     expect(find.textContaining('750.00'), findsWidgets);
-    expect(find.textContaining('Groceries'), findsOneWidget);
+    expect(find.textContaining('Weekly shop'), findsOneWidget);
 
     // Edit it from the list.
-    await tester.tap(find.textContaining('Groceries'));
+    await tester.tap(find.textContaining('Weekly shop'));
     await settle(tester);
     expect(find.text('Edit transaction'), findsOneWidget);
     await tester.enterText(find.byKey(const Key('amountField')), '300');
@@ -140,13 +140,13 @@ void main() {
     expect(find.textContaining('700.00'), findsWidgets);
 
     // Delete it.
-    await tester.tap(find.textContaining('Groceries'));
+    await tester.tap(find.textContaining('Weekly shop'));
     await settle(tester);
     await tester.tap(find.byKey(const Key('deleteTransaction')));
     await settle(tester);
     await tester.tap(find.byKey(const Key('confirmAction')));
     await settle(tester);
-    expect(find.textContaining('Groceries'), findsNothing);
+    expect(find.textContaining('Weekly shop'), findsNothing);
     expect(find.textContaining('1,000.00'), findsWidgets);
   });
 

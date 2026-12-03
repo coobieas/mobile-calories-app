@@ -82,6 +82,10 @@ class Categories extends Table with SyncColumns {
 @TableIndex(name: 'idx_transactions_user_date', columns: {#userId, #occurredAt})
 @TableIndex(name: 'idx_transactions_account', columns: {#accountId})
 @TableIndex(name: 'idx_transactions_category', columns: {#categoryId})
+// Month lists and reports filter by date only.
+@TableIndex(name: 'idx_transactions_date', columns: {#occurredAt})
+// Pairs the two legs of a transfer in list queries.
+@TableIndex(name: 'idx_transactions_transfer', columns: {#transferGroupId})
 class Transactions extends Table with SyncColumns {
   TextColumn get type => textEnum<TransactionType>()();
   TextColumn get accountId =>

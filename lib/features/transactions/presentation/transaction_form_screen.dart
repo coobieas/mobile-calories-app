@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:finance_app/core/db/app_database.dart';
+import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/db/tables.dart';
 import 'package:finance_app/core/money/currency.dart';
 import 'package:finance_app/core/money/money.dart';
@@ -394,7 +395,12 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
                       size: 18,
                       color: c.color == null ? null : Color(c.color!),
                     ),
-                    label: Text(c.name),
+                    label: Text(
+                      categoryDisplayName(
+                        c,
+                        Localizations.localeOf(context).languageCode,
+                      ),
+                    ),
                     selected: _categoryId == c.id,
                     onSelected: (selected) =>
                         setState(() => _categoryId = selected ? c.id : null),

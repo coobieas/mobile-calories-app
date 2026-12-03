@@ -10,37 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Финансы';
-
-  @override
-  String get navDashboard => 'Обзор';
-
-  @override
-  String get navTransactions => 'Операции';
-
-  @override
-  String get navAccounts => 'Счета';
-
-  @override
-  String get navReports => 'Отчёты';
-
-  @override
-  String get navSettings => 'Настройки';
-
-  @override
-  String get dashboardTotal => 'Общий баланс';
-
-  @override
-  String get dashboardRecent => 'Последние операции';
-
-  @override
-  String get accountsEmpty => 'Счетов пока нет. Добавьте первый.';
-
-  @override
-  String get accountsAdd => 'Добавить счёт';
-
-  @override
-  String get accountName => 'Название';
+  String get account => 'Счёт';
 
   @override
   String get accountCurrency => 'Валюта';
@@ -49,64 +19,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accountInitialBalance => 'Начальный остаток';
 
   @override
-  String get accountTypeCash => 'Наличные';
-
-  @override
-  String get accountTypeCard => 'Карта';
+  String get accountName => 'Название';
 
   @override
   String get accountTypeBank => 'Банковский счёт';
 
   @override
+  String get accountTypeCard => 'Карта';
+
+  @override
+  String get accountTypeCash => 'Наличные';
+
+  @override
   String get accountTypeSavings => 'Сбережения';
 
   @override
-  String get transactionsEmpty => 'Операций пока нет.';
+  String get accountsAdd => 'Добавить счёт';
 
   @override
-  String get transfer => 'Перевод';
-
-  @override
-  String get settingsBaseCurrency => 'Основная валюта';
-
-  @override
-  String get save => 'Сохранить';
-
-  @override
-  String get cancel => 'Отмена';
-
-  @override
-  String get invalidAmount => 'Введите корректную сумму';
-
-  @override
-  String get requiredField => 'Обязательное поле';
-
-  @override
-  String get errorGeneric => 'Что-то пошло не так';
-
-  @override
-  String get transactionsAdd => 'Добавить операцию';
-
-  @override
-  String get income => 'Доход';
-
-  @override
-  String get expense => 'Расход';
-
-  @override
-  String get amount => 'Сумма';
-
-  @override
-  String get account => 'Счёт';
-
-  @override
-  String get category => 'Категория';
-
-  @override
-  String get note => 'Заметка';
-
-  @override
-  String get needAccountFirst => 'Сначала добавьте счёт';
+  String get accountsEmpty => 'Счетов пока нет. Добавьте первый.';
 
   @override
   String get addBudget => 'Добавить бюджет';
@@ -121,10 +52,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get allExpenses => 'Все расходы';
 
   @override
+  String get amount => 'Сумма';
+
+  @override
   String get appLock => 'Блокировка приложения';
 
   @override
   String get appLockHint => 'Отпечаток, лицо или пароль устройства';
+
+  @override
+  String get appTitle => 'Финансы';
 
   @override
   String get appVersion => 'Версия';
@@ -185,6 +122,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String budgetUsedPercent(int percent) {
+    return 'Использовано $percent%';
+  }
+
+  @override
   String get budgets => 'Бюджеты';
 
   @override
@@ -192,7 +134,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Бюджетов пока нет. Задайте месячный лимит на категорию или на все расходы.';
 
   @override
+  String get cancel => 'Отмена';
+
+  @override
   String get categories => 'Категории';
+
+  @override
+  String get category => 'Категория';
+
+  @override
+  String colorOption(int index) {
+    return 'Цвет $index';
+  }
 
   @override
   String get createBackup => 'Создать резервную копию';
@@ -202,6 +155,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get csvType => 'Тип';
+
+  @override
+  String get dashboardRecent => 'Последние операции';
+
+  @override
+  String get dashboardTotal => 'Общий баланс';
 
   @override
   String get delete => 'Удалить';
@@ -229,7 +188,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get editTransaction => 'Изменить операцию';
 
   @override
+  String get errorGeneric => 'Что-то пошло не так';
+
+  @override
   String get exchangeRates => 'Курсы валют';
+
+  @override
+  String get expense => 'Расход';
 
   @override
   String get expensesByCategory => 'Расходы по категориям';
@@ -244,7 +209,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fromAccount => 'Со счёта';
 
   @override
+  String get income => 'Доход';
+
+  @override
   String get incomeVsExpenses => 'Доходы и расходы по месяцам';
+
+  @override
+  String get invalidAmount => 'Введите корректную сумму';
 
   @override
   String get lockAfter => 'Блокировать через';
@@ -287,10 +258,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthlyLimit => 'Лимит на месяц';
 
   @override
+  String get navAccounts => 'Счета';
+
+  @override
+  String get navDashboard => 'Обзор';
+
+  @override
+  String get navReports => 'Отчёты';
+
+  @override
+  String get navSettings => 'Настройки';
+
+  @override
+  String get navTransactions => 'Операции';
+
+  @override
+  String get needAccountFirst => 'Сначала добавьте счёт';
+
+  @override
   String get net => 'Итог';
 
   @override
   String get noExpenses => 'В этом месяце расходов нет';
+
+  @override
+  String get note => 'Заметка';
 
   @override
   String get ok => 'ОК';
@@ -350,6 +342,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get rename => 'Переименовать';
 
   @override
+  String get requiredField => 'Обязательное поле';
+
+  @override
   String get restore => 'Восстановить';
 
   @override
@@ -377,7 +372,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get restoreWrongPassword => 'Неверный пароль';
 
   @override
+  String get save => 'Сохранить';
+
+  @override
   String get settingsAbout => 'О приложении';
+
+  @override
+  String get settingsBaseCurrency => 'Основная валюта';
 
   @override
   String get settingsData => 'Данные';
@@ -393,6 +394,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get toAccount => 'На счёт';
+
+  @override
+  String get transactionsAdd => 'Добавить операцию';
+
+  @override
+  String get transactionsEmpty => 'Операций пока нет.';
+
+  @override
+  String get transfer => 'Перевод';
 
   @override
   String get uncategorized => 'Без категории';

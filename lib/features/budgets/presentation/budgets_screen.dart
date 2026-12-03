@@ -1,4 +1,5 @@
 import 'package:finance_app/core/db/app_database.dart';
+import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/db/tables.dart';
 import 'package:finance_app/core/money/currency.dart';
 import 'package:finance_app/core/money/money.dart';
@@ -76,7 +77,14 @@ class BudgetProgressTile extends StatelessWidget {
         category == null ? Icons.all_inclusive : iconByName(category.icon),
         color: category?.color == null ? null : Color(category!.color!),
       ),
-      title: Text(category?.name ?? l10n.allExpenses),
+      title: Text(
+        category == null
+            ? l10n.allExpenses
+            : categoryDisplayName(
+                category,
+                Localizations.localeOf(context).languageCode,
+              ),
+      ),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -85,6 +93,10 @@ class BudgetProgressTile extends StatelessWidget {
             value: progress.ratio.clamp(0, 1).toDouble(),
             color: color,
             minHeight: 6,
+            // The bar's value is read as a percentage; the label names it.
+            semanticsLabel: l10n.budgetUsedPercent(
+              (progress.ratio * 100).round(),
+            ),
             borderRadius: BorderRadius.circular(3),
           ),
           const SizedBox(height: 4),
@@ -188,7 +200,15 @@ class _BudgetEditorState extends ConsumerState<_BudgetEditor> {
               items: [
                 DropdownMenuItem(child: Text(l10n.allExpenses)),
                 for (final c in categories)
-                  DropdownMenuItem(value: c.id, child: Text(c.name)),
+                  DropdownMenuItem(
+                    value: c.id,
+                    child: Text(
+                      categoryDisplayName(
+                        c,
+                        Localizations.localeOf(context).languageCode,
+                      ),
+                    ),
+                  ),
               ],
               onChanged: (v) => setState(() => _categoryId = v),
             ),

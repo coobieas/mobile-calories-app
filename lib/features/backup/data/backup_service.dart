@@ -5,6 +5,7 @@ import 'package:cryptography/cryptography.dart';
 import 'package:drift/drift.dart';
 import 'package:finance_app/core/db/app_database.dart';
 import 'package:finance_app/core/db/database_provider.dart';
+import 'package:finance_app/core/money/currency.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final backupServiceProvider = Provider<BackupService>(
@@ -124,7 +125,51 @@ class BackupService {
       throw const BackupException(BackupError.newerVersion);
     }
     // Older schema versions get converted here once migrations exist.
+    _validateCurrencies(tables);
 
+    try {
+      await _import(tables);
+    } on BackupException {
+      rethrow;
+    } on Object {
+      // Broken references or constraint violations: the transaction rolled
+      // back, so the current data is untouched.
+      throw const BackupException(BackupError.invalidFile);
+    }
+    // Streams of tables restored above refresh via `updates`; make sure every
+    // table notifies listeners even if it was empty in the backup.
+    _db.notifyUpdates({
+      for (final t in _tables) TableUpdate.onTable(t, kind: UpdateKind.insert),
+    });
+  }
+
+  /// Every currency code must be one the app knows; otherwise screens could
+  /// not format amounts.
+  void _validateCurrencies(Map<Object?, Object?> tables) {
+    const currencyColumns = {
+      'accounts': ['currency'],
+      'transactions': ['currency'],
+      'budgets': ['currency'],
+      'recurring_rules': ['currency'],
+      'settings': ['base_currency'],
+    };
+    for (final MapEntry(key: table, value: columns)
+        in currencyColumns.entries) {
+      final rows = tables[table];
+      if (rows is! List) continue;
+      for (final row in rows) {
+        if (row is! Map) throw const BackupException(BackupError.invalidFile);
+        for (final column in columns) {
+          final code = row[column];
+          if (code is! String || !Currency.isSupported(code)) {
+            throw const BackupException(BackupError.invalidFile);
+          }
+        }
+      }
+    }
+  }
+
+  Future<void> _import(Map<Object?, Object?> tables) async {
     await _db.transaction(() async {
       await _db.customStatement('PRAGMA defer_foreign_keys = ON');
       for (final table in _tables.reversed) {
@@ -153,11 +198,6 @@ class BackupService {
           );
         }
       }
-    });
-    // Streams of tables restored above refresh via `updates`; make sure every
-    // table notifies listeners even if it was empty in the backup.
-    _db.notifyUpdates({
-      for (final t in _tables) TableUpdate.onTable(t, kind: UpdateKind.insert),
     });
   }
 

@@ -13,10 +13,17 @@ final deviceAuthenticatorProvider = Provider<DeviceAuthenticator>(
 abstract interface class DeviceAuthenticator {
   Future<bool> isSupported();
   Future<bool> authenticate(String reason);
+
+  /// Whether a system prompt is on screen. The prompt sends the app to the
+  /// background on some devices, which must not count as leaving the app.
+  bool get isAuthenticating;
 }
 
 class LocalDeviceAuthenticator implements DeviceAuthenticator {
   final _auth = LocalAuthentication();
+
+  @override
+  bool isAuthenticating = false;
 
   @override
   Future<bool> isSupported() async {
@@ -29,12 +36,15 @@ class LocalDeviceAuthenticator implements DeviceAuthenticator {
 
   @override
   Future<bool> authenticate(String reason) async {
+    isAuthenticating = true;
     try {
       return await _auth.authenticate(localizedReason: reason);
     } on LocalAuthException {
       return false;
     } on PlatformException {
       return false;
+    } finally {
+      isAuthenticating = false;
     }
   }
 }
