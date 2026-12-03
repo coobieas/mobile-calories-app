@@ -4,7 +4,7 @@
     <!-- App lock with fingerprint / face. -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
     <application
-        android:label="Финансы"
+        android:label="@string/app_name"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:name="${applicationName}"
