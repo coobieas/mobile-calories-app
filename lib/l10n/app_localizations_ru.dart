@@ -143,6 +143,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get category => 'Категория';
 
   @override
+  String get clearSearch => 'Очистить';
+
+  @override
   String colorOption(int index) {
     return 'Цвет $index';
   }
@@ -216,6 +219,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get invalidAmount => 'Введите корректную сумму';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String get languageSystem => 'Как в системе';
 
   @override
   String get lockAfter => 'Блокировать через';
@@ -373,6 +382,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get save => 'Сохранить';
+
+  @override
+  String get searchHint => 'Заметка, категория, счёт или сумма';
+
+  @override
+  String get searchNothing => 'Ничего не найдено';
+
+  @override
+  String get searchTransactions => 'Поиск';
 
   @override
   String get settingsAbout => 'О приложении';

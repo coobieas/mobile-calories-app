@@ -4,7 +4,9 @@ import 'package:finance_app/core/db/database_provider.dart';
 import 'package:finance_app/core/db/tables.dart';
 import 'package:finance_app/core/money/currency.dart';
 import 'package:finance_app/core/money/money.dart';
+import 'package:finance_app/core/utils/ids.dart';
 import 'package:finance_app/features/accounts/data/accounts_repository.dart';
+import 'package:finance_app/features/categories/data/categories_repository.dart';
 import 'package:finance_app/features/rates/data/rates_service.dart';
 import 'package:finance_app/features/security/data/device_authenticator.dart';
 import 'package:finance_app/features/settings/data/settings_repository.dart';
@@ -260,5 +262,132 @@ void main() {
     );
     await settle(tester);
     expect(find.byKey(const Key('backupReminder')), findsNothing);
+  });
+
+  testWidgets('language can be chosen in settings', (tester) async {
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    await tester.tap(find.text('System'));
+    await settle(tester);
+    await tester.tap(find.text('Русский').last);
+    await settle(tester);
+    expect(find.text('Язык'), findsOneWidget);
+    expect(
+      (await real(tester, () => SettingsRepository(db).get())).locale,
+      'ru',
+    );
+
+    await tester.tap(find.text('Русский'));
+    await settle(tester);
+    await tester.tap(find.text('Как в системе').last);
+    await settle(tester);
+    expect(find.text('Language'), findsOneWidget);
+  });
+
+  testWidgets('searches operations of the month', (tester) async {
+    final card = await createAccount(tester, 'Card', Currency.uah, 0);
+    final cash = await createAccount(tester, 'Cash', Currency.uah, 0);
+    final repo = TransactionsRepository(db);
+    final now = DateTime.now();
+    await real(tester, () async {
+      await repo.add(
+        type: TransactionType.expense,
+        accountId: card,
+        amount: const Money(12050, Currency.uah),
+        occurredAt: now,
+        categoryId: stableId('category:cafe'),
+        note: 'Lunch',
+      );
+      await repo.add(
+        type: TransactionType.expense,
+        accountId: cash,
+        amount: const Money(4000, Currency.uah),
+        occurredAt: now,
+        categoryId: stableId('category:transport'),
+      );
+    });
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Transactions').last);
+    await settle(tester);
+    expect(find.text('Transport'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('openSearch')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('searchField')), 'lunch');
+    await settle(tester);
+    expect(find.text('Cafes & restaurants'), findsOneWidget);
+    expect(find.text('Transport'), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('searchField')), '40');
+    await settle(tester);
+    expect(find.text('Transport'), findsOneWidget);
+    expect(find.text('Cafes & restaurants'), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('searchField')), 'zzz');
+    await settle(tester);
+    expect(find.text('Nothing found'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('closeSearch')));
+    await settle(tester);
+    expect(find.text('Transport'), findsOneWidget);
+    expect(find.text('Cafes & restaurants'), findsOneWidget);
+  });
+
+  testWidgets('editing a translated system category keeps it translated', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    await tester.tap(find.text('Categories'));
+    await settle(tester);
+
+    await tester.tap(find.text('Groceries'));
+    await settle(tester);
+    expect(find.text('Edit category'), findsOneWidget);
+    // Only the colour changes; the name field shows the English name.
+    await tester.tap(find.bySemanticsLabel('Colour 2'));
+    await tester.tap(find.byKey(const Key('saveCategory')));
+    await settle(tester);
+
+    final food = await real(
+      tester,
+      () => CategoriesRepository(db).watchEverything().first,
+    ).then((all) => all.firstWhere((c) => c.id == stableId('category:food')));
+    expect(food.name, 'Продукты');
+    expect(find.text('Groceries'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('addCategory')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('categoryName')), 'Pets');
+    await tester.tap(find.byKey(const Key('saveCategory')));
+    await settle(tester);
+    expect(find.text('Pets'), findsOneWidget);
+  });
+
+  testWidgets('sets a manual exchange rate', (tester) async {
+    await createAccount(tester, 'Card', Currency.uah, 0);
+    await createAccount(tester, 'Dollars', Currency.usd, 0);
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    await tester.tap(find.text('Exchange rates'));
+    await settle(tester);
+    expect(find.text('1 USD'), findsOneWidget);
+
+    await tester.tap(find.text('1 USD'));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('manualRate')), '0');
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+    expect(find.text('Manual rate for today'), findsOneWidget); // still open
+
+    await tester.enterText(find.byKey(const Key('manualRate')), '41,5');
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+    expect(find.text('41.5000 UAH'), findsOneWidget);
+    final rows = await real(tester, () => db.select(db.exchangeRates).get());
+    expect(rows.single.rate, '41.5');
   });
 }

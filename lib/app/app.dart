@@ -3,6 +3,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:finance_app/app/router.dart';
 import 'package:finance_app/app/theme.dart';
 import 'package:finance_app/features/security/presentation/lock_gate.dart';
+import 'package:finance_app/features/settings/data/settings_repository.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -14,8 +15,11 @@ class FinanceApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final language = ref.watch(settingsProvider.select((s) => s.value?.locale));
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
+      // null follows the device language.
+      locale: language == null ? null : Locale(language),
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: buildLightTheme(),
       darkTheme: buildDarkTheme(),

@@ -157,11 +157,27 @@ class _CategoryEditor extends ConsumerStatefulWidget {
 }
 
 class _CategoryEditorState extends ConsumerState<_CategoryEditor> {
-  late final _name = TextEditingController(text: widget.existing?.name);
+  final _name = TextEditingController();
   late String _icon =
       widget.existing?.icon ?? widget.parent?.icon ?? 'shopping_cart';
   late int _color =
       widget.existing?.color ?? widget.parent?.color ?? categoryColors.first;
+
+  /// Name as the person sees it (a system category may be translated).
+  String? _shownName;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final existing = widget.existing;
+    if (existing != null && _shownName == null) {
+      _shownName = categoryDisplayName(
+        existing,
+        Localizations.localeOf(context).languageCode,
+      );
+      _name.text = _shownName!;
+    }
+  }
 
   @override
   void dispose() {
@@ -170,11 +186,14 @@ class _CategoryEditorState extends ConsumerState<_CategoryEditor> {
   }
 
   Future<void> _save() async {
-    final name = _name.text.trim();
+    var name = _name.text.trim();
     if (name.isEmpty) return;
     final repo = ref.read(categoriesRepositoryProvider);
     final existing = widget.existing;
     if (existing != null) {
+      // An untouched translated name keeps the stored one, so the category
+      // stays translated instead of being pinned to one language.
+      if (name == _shownName) name = existing.name;
       await repo.edit(existing.id, name: name, icon: _icon, color: _color);
     } else {
       await repo.create(

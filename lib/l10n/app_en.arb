@@ -68,6 +68,7 @@
   "cancel": "Cancel",
   "categories": "Categories",
   "category": "Category",
+  "clearSearch": "Clear",
   "colorOption": "Colour {index}",
   "@colorOption": {
     "placeholders": {
@@ -99,6 +100,8 @@
   "income": "Income",
   "incomeVsExpenses": "Income and expenses by month",
   "invalidAmount": "Enter a valid amount",
+  "language": "Language",
+  "languageSystem": "System",
   "lockAfter": "Lock after",
   "lockImmediately": "Immediately",
   "lockMinutes": "{minutes} min",
@@ -168,6 +171,9 @@
   "restoreNewerVersion": "The backup was made by a newer version. Update the app.",
   "restoreWrongPassword": "Wrong password",
   "save": "Save",
+  "searchHint": "Note, category, account or amount",
+  "searchNothing": "Nothing found",
+  "searchTransactions": "Search",
   "settingsAbout": "About",
   "settingsBaseCurrency": "Main currency",
   "settingsData": "Data",

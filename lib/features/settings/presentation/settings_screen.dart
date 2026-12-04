@@ -49,6 +49,24 @@ class SettingsScreen extends ConsumerWidget {
                   _pickBaseCurrency(context, ref, settings.baseCurrency),
             ),
             ListTile(
+              key: const Key('language'),
+              leading: const Icon(Icons.language),
+              title: Text(l10n.language),
+              trailing: DropdownButton<String?>(
+                value: settings.locale,
+                underline: const SizedBox(),
+                items: [
+                  DropdownMenuItem(child: Text(l10n.languageSystem)),
+                  // Language names are written in their own language.
+                  const DropdownMenuItem(value: 'ru', child: Text('Русский')),
+                  const DropdownMenuItem(value: 'en', child: Text('English')),
+                ],
+                onChanged: (code) => unawaited(
+                  ref.read(settingsRepositoryProvider).setLocale(code),
+                ),
+              ),
+            ),
+            ListTile(
               leading: const Icon(Icons.trending_up),
               title: Text(l10n.exchangeRates),
               onTap: () => context.push(Routes.rates),

@@ -5,6 +5,7 @@ import 'package:finance_app/core/widgets/dialogs.dart';
 import 'package:finance_app/core/widgets/month_switcher.dart';
 import 'package:finance_app/features/transactions/data/transactions_repository.dart';
 import 'package:finance_app/features/transactions/domain/transaction_details.dart';
+import 'package:finance_app/features/transactions/domain/transaction_search.dart';
 import 'package:finance_app/features/transactions/presentation/transaction_tile.dart';
 import 'package:finance_app/features/transactions/presentation/transactions_providers.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
@@ -23,6 +24,21 @@ class TransactionsScreen extends ConsumerStatefulWidget {
 class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
   DateRange _month = DateRange.month(DateTime.now());
 
+  /// `null` while the search field is closed.
+  String? _query;
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _closeSearch() {
+    _search.clear();
+    setState(() => _query = null);
+  }
+
   Future<bool> _confirmDelete(TransactionDetails item) async {
     final l10n = AppLocalizations.of(context);
     final ok = await confirmAction(context, title: l10n.deleteTransaction);
@@ -36,7 +52,35 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     final locale = Localizations.localeOf(context).toLanguageTag();
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.navTransactions),
+        title: _query == null
+            ? Text(l10n.navTransactions)
+            : TextField(
+                key: const Key('searchField'),
+                controller: _search,
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: l10n.searchHint,
+                  border: InputBorder.none,
+                ),
+                onChanged: (q) => setState(() => _query = q),
+              ),
+        actions: [
+          if (_query == null)
+            IconButton(
+              key: const Key('openSearch'),
+              tooltip: l10n.searchTransactions,
+              icon: const Icon(Icons.search),
+              onPressed: () => setState(() => _query = ''),
+            )
+          else
+            IconButton(
+              key: const Key('closeSearch'),
+              tooltip: l10n.clearSearch,
+              icon: const Icon(Icons.close),
+              onPressed: _closeSearch,
+            ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: MonthSwitcher(
@@ -55,11 +99,23 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
       ),
       body: AsyncValueView(
         value: ref.watch(monthTransactionsProvider(_month)),
-        data: (items) {
+        data: (all) {
+          final query = _query ?? '';
+          final language = Localizations.localeOf(context).languageCode;
+          final items = query.trim().isEmpty
+              ? all
+              : [
+                  for (final item in all)
+                    if (matchesSearch(item, query, language)) item,
+                ];
           if (items.isEmpty) {
             return EmptyState(
-              icon: Icons.receipt_long_outlined,
-              message: l10n.transactionsEmpty,
+              icon: all.isEmpty
+                  ? Icons.receipt_long_outlined
+                  : Icons.search_off,
+              message: all.isEmpty
+                  ? l10n.transactionsEmpty
+                  : l10n.searchNothing,
             );
           }
           // Group by local day; items are already newest first.

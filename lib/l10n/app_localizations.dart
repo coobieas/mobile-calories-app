@@ -338,6 +338,12 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get category;
 
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearSearch;
+
   /// No description provided for @colorOption.
   ///
   /// In en, this message translates to:
@@ -481,6 +487,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid amount'**
   String get invalidAmount;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
 
   /// No description provided for @lockAfter.
   ///
@@ -769,6 +787,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note, category, account or amount'**
+  String get searchHint;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchNothing;
+
+  /// No description provided for @searchTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTransactions;
 
   /// No description provided for @settingsAbout.
   ///

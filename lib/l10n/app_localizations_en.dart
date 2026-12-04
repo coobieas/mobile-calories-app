@@ -143,6 +143,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get category => 'Category';
 
   @override
+  String get clearSearch => 'Clear';
+
+  @override
   String colorOption(int index) {
     return 'Colour $index';
   }
@@ -216,6 +219,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidAmount => 'Enter a valid amount';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSystem => 'System';
 
   @override
   String get lockAfter => 'Lock after';
@@ -372,6 +381,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get searchHint => 'Note, category, account or amount';
+
+  @override
+  String get searchNothing => 'Nothing found';
+
+  @override
+  String get searchTransactions => 'Search';
 
   @override
   String get settingsAbout => 'About';

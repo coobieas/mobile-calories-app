@@ -39,6 +39,10 @@ class SettingsRepository {
   Future<void> setLockTimeout(Duration timeout) =>
       _write(SettingsCompanion(lockTimeoutSeconds: Value(timeout.inSeconds)));
 
+  /// `null` follows the device language.
+  Future<void> setLocale(String? languageCode) =>
+      _write(SettingsCompanion(locale: Value(languageCode)));
+
   Future<void> markBackupDone(DateTime at) =>
       _write(SettingsCompanion(lastBackupAt: Value(at.toUtc())));
 
