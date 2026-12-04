@@ -82,7 +82,17 @@ jobs:
           cache: true
 
       - run: flutter pub get
-      - run: flutter build apk --debug
+      # Release build for testing on a phone. Without the store keystore
+      # secrets it is signed with the debug key (see android/app/build.gradle.kts),
+      # so it installs directly but cannot be uploaded to Google Play.
+      - run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: finance-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
 
   ios:
     name: Build iOS (no codesign)
