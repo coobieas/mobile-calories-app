@@ -5,6 +5,7 @@ import 'package:finance_app/features/budgets/presentation/budgets_screen.dart';
 import 'package:finance_app/features/categories/presentation/categories_screen.dart';
 import 'package:finance_app/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:finance_app/features/rates/presentation/rates_screen.dart';
+import 'package:finance_app/features/recurring/presentation/recurring_screen.dart';
 import 'package:finance_app/features/reports/presentation/reports_screen.dart';
 import 'package:finance_app/features/settings/presentation/privacy_screen.dart';
 import 'package:finance_app/features/settings/presentation/settings_screen.dart';
@@ -25,6 +26,7 @@ abstract final class Routes {
   static const categories = '/categories';
   static const budgets = '/budgets';
   static const rates = '/rates';
+  static const recurring = '/recurring';
   static const backup = '/backup';
   static const privacy = '/privacy';
 }
@@ -56,6 +58,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.budgets,
         builder: (context, state) => const BudgetsScreen(),
+      ),
+      GoRoute(
+        path: Routes.recurring,
+        builder: (context, state) => const RecurringScreen(),
       ),
       GoRoute(
         path: Routes.rates,

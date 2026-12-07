@@ -390,4 +390,43 @@ void main() {
     final rows = await real(tester, () => db.select(db.exchangeRates).get());
     expect(rows.single.rate, '41.5');
   });
+
+  testWidgets('recurring payment is recorded and listed', (tester) async {
+    await createAccount(tester, 'Card', Currency.uah, 0);
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Settings'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('openRecurring')));
+    await settle(tester);
+    expect(find.textContaining('No recurring payments'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('addRecurring')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('saveRecurring')));
+    await settle(tester);
+    expect(find.text('Enter a valid amount'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('recurringAmount')), '199');
+    await tester.enterText(find.byKey(const Key('recurringNote')), 'Music');
+    await tester.dragUntilVisible(
+      find.text('Entertainment'),
+      find.byKey(const Key('recurringForm')),
+      const Offset(0, -200),
+    );
+    await tester.tap(find.text('Entertainment'));
+    await tester.tap(find.byKey(const Key('saveRecurring')));
+    await settle(tester);
+    // Writes run on the real clock; wait for them and the list to refresh.
+    await real(
+      tester,
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await settle(tester);
+
+    expect(find.text('Music'), findsOneWidget);
+    expect(find.textContaining('Every month'), findsOneWidget);
+    final rows = await real(tester, () => db.select(db.transactions).get());
+    expect(rows.single.amountMinor, 19900);
+    expect(rows.single.recurringRuleId, isNotNull);
+  });
 }

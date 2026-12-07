@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:finance_app/features/rates/data/rates_service.dart';
+import 'package:finance_app/features/recurring/data/recurring_repository.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,10 +21,30 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   @override
   void initState() {
     super.initState();
-    // Daily exchange-rate refresh; silent and harmless when offline.
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => ref.read(ratesServiceProvider).refreshIfDue(),
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Daily exchange-rate refresh; silent and harmless when offline.
+      unawaited(ref.read(ratesServiceProvider).refreshIfDue());
+      unawaited(_createDueRecurring());
+    });
+    _lifecycle = AppLifecycleListener(onResume: _createDueRecurring);
+  }
+
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// Records recurring payments that fell due while the app was closed.
+  Future<void> _createDueRecurring() async {
+    try {
+      await ref.read(recurringRepositoryProvider).createDue(DateTime.now());
+    } on Object catch (e, st) {
+      // Never block the app over this; it is retried on the next resume.
+      FlutterError.reportError(FlutterErrorDetails(exception: e, stack: st));
+    }
   }
 
   @override

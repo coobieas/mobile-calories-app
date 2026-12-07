@@ -194,6 +194,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get errorGeneric => 'Что-то пошло не так';
 
   @override
+  String get everyDay => 'Каждый день';
+
+  @override
+  String get everyMonth => 'Каждый месяц';
+
+  @override
+  String get everyWeek => 'Каждую неделю';
+
+  @override
+  String get everyYear => 'Каждый год';
+
+  @override
   String get exchangeRates => 'Курсы валют';
 
   @override
@@ -343,6 +355,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get receivedAmount => 'Сумма зачисления';
+
+  @override
+  String get recurring => 'Регулярные платежи';
+
+  @override
+  String get recurringAdd => 'Новый регулярный платёж';
+
+  @override
+  String get recurringBackfill =>
+      'Платежи за прошедшие даты до сегодня добавятся сразу.';
+
+  @override
+  String recurringCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Записано $count регулярных операций',
+      few: 'Записаны $count регулярные операции',
+      one: 'Записана $count регулярная операция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringDelete => 'Остановить регулярный платёж?';
+
+  @override
+  String get recurringDeleteHint => 'Уже записанные операции останутся.';
+
+  @override
+  String get recurringEdit => 'Регулярный платёж';
+
+  @override
+  String get recurringEmpty =>
+      'Регулярных платежей нет. Добавьте аренду, подписки или зарплату, и они будут записываться сами.';
+
+  @override
+  String get recurringEnded => 'Завершён';
+
+  @override
+  String recurringNext(String date) {
+    return 'Следующий: $date';
+  }
+
+  @override
+  String get recurringRepeat => 'Повторять';
+
+  @override
+  String get recurringStart => 'Первый платёж';
 
   @override
   String get refresh => 'Обновить';

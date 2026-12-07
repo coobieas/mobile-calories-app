@@ -91,6 +91,10 @@
   "editCategory": "Edit category",
   "editTransaction": "Edit transaction",
   "errorGeneric": "Something went wrong",
+  "everyDay": "Every day",
+  "everyMonth": "Every month",
+  "everyWeek": "Every week",
+  "everyYear": "Every year",
   "exchangeRates": "Exchange rates",
   "expense": "Expense",
   "expensesByCategory": "Expenses by category",
@@ -159,6 +163,32 @@
   "ratesSourceNote": "Rates: frankfurter.dev (central bank reference rates), downloaded once a day. A manual rate overrides the downloaded one for that day.",
   "ratesUpdated": "Rates updated",
   "receivedAmount": "Amount received",
+  "recurring": "Recurring payments",
+  "recurringAdd": "Add recurring payment",
+  "recurringBackfill": "Payments from past dates up to today will be added right away.",
+  "recurringCreated": "{count, plural, =1{1 recurring operation recorded} other{{count} recurring operations recorded}}",
+  "@recurringCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringDelete": "Stop this recurring payment?",
+  "recurringDeleteHint": "Operations already recorded stay.",
+  "recurringEdit": "Edit recurring payment",
+  "recurringEmpty": "No recurring payments. Add rent, subscriptions or salary and they will be recorded automatically.",
+  "recurringEnded": "Finished",
+  "recurringNext": "Next: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringRepeat": "Repeats",
+  "recurringStart": "First payment",
   "refresh": "Refresh",
   "rename": "Rename",
   "requiredField": "Required",

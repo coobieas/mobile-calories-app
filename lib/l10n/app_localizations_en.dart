@@ -194,6 +194,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorGeneric => 'Something went wrong';
 
   @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get everyMonth => 'Every month';
+
+  @override
+  String get everyWeek => 'Every week';
+
+  @override
+  String get everyYear => 'Every year';
+
+  @override
   String get exchangeRates => 'Exchange rates';
 
   @override
@@ -343,6 +355,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get receivedAmount => 'Amount received';
+
+  @override
+  String get recurring => 'Recurring payments';
+
+  @override
+  String get recurringAdd => 'Add recurring payment';
+
+  @override
+  String get recurringBackfill =>
+      'Payments from past dates up to today will be added right away.';
+
+  @override
+  String recurringCreated(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recurring operations recorded',
+      one: '1 recurring operation recorded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurringDelete => 'Stop this recurring payment?';
+
+  @override
+  String get recurringDeleteHint => 'Operations already recorded stay.';
+
+  @override
+  String get recurringEdit => 'Edit recurring payment';
+
+  @override
+  String get recurringEmpty =>
+      'No recurring payments. Add rent, subscriptions or salary and they will be recorded automatically.';
+
+  @override
+  String get recurringEnded => 'Finished';
+
+  @override
+  String recurringNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get recurringRepeat => 'Repeats';
+
+  @override
+  String get recurringStart => 'First payment';
 
   @override
   String get refresh => 'Refresh';

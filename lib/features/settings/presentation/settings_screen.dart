@@ -81,6 +81,12 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(l10n.budgets),
               onTap: () => context.push(Routes.budgets),
             ),
+            ListTile(
+              key: const Key('openRecurring'),
+              leading: const Icon(Icons.event_repeat),
+              title: Text(l10n.recurring),
+              onTap: () => context.push(Routes.recurring),
+            ),
             _Header(l10n.settingsSecurity),
             SwitchListTile(
               key: const Key('lockSwitch'),

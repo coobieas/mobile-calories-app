@@ -434,6 +434,30 @@ abstract class AppLocalizations {
   /// **'Something went wrong'**
   String get errorGeneric;
 
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @everyMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get everyMonth;
+
+  /// No description provided for @everyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get everyWeek;
+
+  /// No description provided for @everyYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get everyYear;
+
   /// No description provided for @exchangeRates.
   ///
   /// In en, this message translates to:
@@ -715,6 +739,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount received'**
   String get receivedAmount;
+
+  /// No description provided for @recurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring payments'**
+  String get recurring;
+
+  /// No description provided for @recurringAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring payment'**
+  String get recurringAdd;
+
+  /// No description provided for @recurringBackfill.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments from past dates up to today will be added right away.'**
+  String get recurringBackfill;
+
+  /// No description provided for @recurringCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recurring operation recorded} other{{count} recurring operations recorded}}'**
+  String recurringCreated(int count);
+
+  /// No description provided for @recurringDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this recurring payment?'**
+  String get recurringDelete;
+
+  /// No description provided for @recurringDeleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations already recorded stay.'**
+  String get recurringDeleteHint;
+
+  /// No description provided for @recurringEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring payment'**
+  String get recurringEdit;
+
+  /// No description provided for @recurringEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring payments. Add rent, subscriptions or salary and they will be recorded automatically.'**
+  String get recurringEmpty;
+
+  /// No description provided for @recurringEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get recurringEnded;
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String recurringNext(String date);
+
+  /// No description provided for @recurringRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get recurringRepeat;
+
+  /// No description provided for @recurringStart.
+  ///
+  /// In en, this message translates to:
+  /// **'First payment'**
+  String get recurringStart;
 
   /// No description provided for @refresh.
   ///
