@@ -6,6 +6,8 @@ import 'package:finance_app/features/accounts/presentation/accounts_providers.da
 import 'package:finance_app/features/budgets/presentation/budgets_providers.dart';
 import 'package:finance_app/features/budgets/presentation/budgets_screen.dart';
 import 'package:finance_app/features/rates/data/exchange_rates_repository.dart';
+import 'package:finance_app/features/recurring/data/recurring_repository.dart';
+import 'package:finance_app/features/recurring/presentation/recurring_screen.dart';
 import 'package:finance_app/features/reports/presentation/reports_screen.dart';
 import 'package:finance_app/features/settings/data/settings_repository.dart';
 import 'package:finance_app/features/transactions/presentation/transaction_tile.dart';
@@ -33,6 +35,14 @@ class DashboardScreen extends ConsumerWidget {
         (lastBackup == null ||
             DateTime.now().difference(lastBackup) > backupReminderInterval);
     final budgets = ref.watch(budgetProgressProvider).value ?? const [];
+    final today = DateTime.now();
+    final weekAhead = DateTime(today.year, today.month, today.day + 7);
+    final upcoming = [
+      for (final p
+          in ref.watch(upcomingRecurringProvider).value ??
+              const <UpcomingPayment>[])
+        if (p.next != null && !p.next!.isAfter(weekAhead)) p,
+    ];
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
@@ -66,6 +76,15 @@ class DashboardScreen extends ConsumerWidget {
               onMore: () => context.push(Routes.budgets),
             ),
             for (final p in budgets.take(3)) BudgetProgressTile(progress: p),
+          ],
+          if (upcoming.isNotEmpty) ...[
+            _SectionHeader(
+              key: const Key('upcomingPayments'),
+              title: l10n.dashboardUpcoming,
+              onMore: () => context.push(Routes.recurring),
+            ),
+            for (final p in upcoming.take(3))
+              RecurringRuleTile(rule: p.rule, next: p.next),
           ],
           _SectionHeader(
             title: l10n.dashboardRecent,
@@ -214,7 +233,7 @@ class _Figure extends StatelessWidget {
 }
 
 class _SectionHeader extends StatelessWidget {
-  const new({required this.title, this.onMore});
+  const new({required this.title, this.onMore, super.key});
 
   final String title;
   final VoidCallback? onMore;

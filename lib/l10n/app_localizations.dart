@@ -176,6 +176,18 @@ abstract class AppLocalizations {
   /// **'Add subcategory'**
   String get addSubcategory;
 
+  /// No description provided for @adjustBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct balance'**
+  String get adjustBalance;
+
+  /// No description provided for @adjustBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter how much is on the account now. The starting balance changes so that the total matches; reports are not affected.'**
+  String get adjustBalanceHint;
+
   /// No description provided for @allExpenses.
   ///
   /// In en, this message translates to:
@@ -218,6 +230,18 @@ abstract class AppLocalizations {
   /// **'Archive'**
   String get archive;
 
+  /// No description provided for @archiveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archiveAccount;
+
+  /// No description provided for @archiveAccountMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The account is hidden from lists and from the total balance. Its operations stay; you can restore it later.'**
+  String get archiveAccountMessage;
+
   /// No description provided for @archiveCategory.
   ///
   /// In en, this message translates to:
@@ -229,6 +253,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It disappears from pickers. Past transactions keep it.'**
   String get archiveCategoryMessage;
+
+  /// No description provided for @archivedAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get archivedAccounts;
 
   /// No description provided for @backupCreated.
   ///
@@ -368,6 +398,12 @@ abstract class AppLocalizations {
   /// **'Type'**
   String get csvType;
 
+  /// No description provided for @currentBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Current balance'**
+  String get currentBalance;
+
   /// No description provided for @dashboardRecent.
   ///
   /// In en, this message translates to:
@@ -379,6 +415,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total balance'**
   String get dashboardTotal;
+
+  /// No description provided for @dashboardUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming payments'**
+  String get dashboardUpcoming;
 
   /// No description provided for @delete.
   ///
@@ -961,6 +1003,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfer'**
   String get transfer;
+
+  /// No description provided for @unarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get unarchive;
 
   /// No description provided for @uncategorized.
   ///

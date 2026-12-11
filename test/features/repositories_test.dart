@@ -157,6 +157,39 @@ void main() {
     expect(await accounts.findById(a), isNull);
   });
 
+  test('correcting the balance changes the start, not the reports', () async {
+    final card = await createAccount('Card', Currency.uah, 100000);
+    await transactions.add(
+      type: TransactionType.expense,
+      accountId: card,
+      amount: const Money(30000, Currency.uah),
+      occurredAt: day,
+    );
+    await accounts.adjustBalance(card, const Money(-5050, Currency.uah));
+    expect(await balances(), {'Card': -5050});
+    expect((await accounts.findById(card))!.initialBalanceMinor, 24950);
+    expect(await db.select(db.transactions).get(), hasLength(1));
+
+    expect(
+      () => accounts.adjustBalance(card, const Money(1, Currency.usd)),
+      throwsArgumentError,
+    );
+  });
+
+  test('archived accounts move to their own list and back', () async {
+    final a = await createAccount('A', Currency.uah, 500);
+    await createAccount('B', Currency.uah);
+    await accounts.setArchived(a, archived: true);
+    expect((await balances()).keys, ['B']);
+    final archived = await accounts.watchArchived().first;
+    expect(archived.single.account.name, 'A');
+    expect(archived.single.balanceMinor, 500);
+
+    await accounts.setArchived(a, archived: false);
+    expect((await balances()).keys, ['A', 'B']);
+    expect(await accounts.watchArchived().first, isEmpty);
+  });
+
   test('balances stream updates live', () async {
     final card = await createAccount('Card', Currency.uah);
     final stream = accounts.watchAllWithBalance().map(

@@ -49,6 +49,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addSubcategory => 'Add subcategory';
 
   @override
+  String get adjustBalance => 'Correct balance';
+
+  @override
+  String get adjustBalanceHint =>
+      'Enter how much is on the account now. The starting balance changes so that the total matches; reports are not affected.';
+
+  @override
   String get allExpenses => 'All expenses';
 
   @override
@@ -70,11 +77,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get archive => 'Archive';
 
   @override
+  String get archiveAccount => 'Archive';
+
+  @override
+  String get archiveAccountMessage =>
+      'The account is hidden from lists and from the total balance. Its operations stay; you can restore it later.';
+
+  @override
   String get archiveCategory => 'Archive category?';
 
   @override
   String get archiveCategoryMessage =>
       'It disappears from pickers. Past transactions keep it.';
+
+  @override
+  String get archivedAccounts => 'Archived';
 
   @override
   String get backupCreated => 'Backup saved';
@@ -160,10 +177,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csvType => 'Type';
 
   @override
+  String get currentBalance => 'Current balance';
+
+  @override
   String get dashboardRecent => 'Recent transactions';
 
   @override
   String get dashboardTotal => 'Total balance';
+
+  @override
+  String get dashboardUpcoming => 'Upcoming payments';
 
   @override
   String get delete => 'Delete';
@@ -480,6 +503,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transfer => 'Transfer';
+
+  @override
+  String get unarchive => 'Restore';
 
   @override
   String get uncategorized => 'No category';

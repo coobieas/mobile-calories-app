@@ -49,6 +49,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addSubcategory => 'Добавить подкатегорию';
 
   @override
+  String get adjustBalance => 'Исправить остаток';
+
+  @override
+  String get adjustBalanceHint =>
+      'Укажите, сколько на счёте сейчас. Начальный остаток изменится так, чтобы итог совпал; отчёты это не затронет.';
+
+  @override
   String get allExpenses => 'Все расходы';
 
   @override
@@ -70,11 +77,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get archive => 'В архив';
 
   @override
+  String get archiveAccount => 'В архив';
+
+  @override
+  String get archiveAccountMessage =>
+      'Счёт скроется из списков и общего баланса. Операции останутся, счёт можно вернуть.';
+
+  @override
   String get archiveCategory => 'Убрать категорию в архив?';
 
   @override
   String get archiveCategoryMessage =>
       'Она пропадёт из выбора. Прошлые операции сохранят её.';
+
+  @override
+  String get archivedAccounts => 'Архив';
 
   @override
   String get backupCreated => 'Резервная копия сохранена';
@@ -160,10 +177,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get csvType => 'Тип';
 
   @override
+  String get currentBalance => 'Остаток сейчас';
+
+  @override
   String get dashboardRecent => 'Последние операции';
 
   @override
   String get dashboardTotal => 'Общий баланс';
+
+  @override
+  String get dashboardUpcoming => 'Ближайшие платежи';
 
   @override
   String get delete => 'Удалить';
@@ -482,6 +505,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get transfer => 'Перевод';
+
+  @override
+  String get unarchive => 'Вернуть';
 
   @override
   String get uncategorized => 'Без категории';

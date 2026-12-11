@@ -63,7 +63,27 @@ class TransactionTile extends StatelessWidget {
         child: Icon(icon, color: iconColor ?? colors.primary),
       ),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text.rich(
+        TextSpan(
+          children: [
+            if (item.transaction.recurringRuleId != null) ...[
+              // Marks operations recorded by a recurring payment.
+              WidgetSpan(
+                alignment: PlaceholderAlignment.middle,
+                child: Icon(
+                  Icons.event_repeat,
+                  size: 14,
+                  semanticLabel: l10n.recurring,
+                ),
+              ),
+              const TextSpan(text: ' '),
+            ],
+            TextSpan(text: subtitle),
+          ],
+        ),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,

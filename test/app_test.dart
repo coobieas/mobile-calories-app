@@ -8,6 +8,7 @@ import 'package:finance_app/core/utils/ids.dart';
 import 'package:finance_app/features/accounts/data/accounts_repository.dart';
 import 'package:finance_app/features/categories/data/categories_repository.dart';
 import 'package:finance_app/features/rates/data/rates_service.dart';
+import 'package:finance_app/features/recurring/data/recurring_repository.dart';
 import 'package:finance_app/features/security/data/device_authenticator.dart';
 import 'package:finance_app/features/settings/data/settings_repository.dart';
 import 'package:finance_app/features/transactions/data/transactions_repository.dart';
@@ -428,5 +429,60 @@ void main() {
     final rows = await real(tester, () => db.select(db.transactions).get());
     expect(rows.single.amountMinor, 19900);
     expect(rows.single.recurringRuleId, isNotNull);
+  });
+
+  testWidgets('corrects an account balance and archives it', (tester) async {
+    await createAccount(tester, 'Wallet', Currency.uah, 100000);
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Accounts'));
+    await settle(tester);
+
+    await tester.tap(find.text('Wallet'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('adjustBalance')));
+    await settle(tester);
+    await tester.enterText(find.byKey(const Key('balanceField')), '750,25');
+    await tester.tap(find.byKey(const Key('saveBalance')));
+    await settle(tester);
+    expect(find.textContaining('750.25'), findsOneWidget);
+
+    await tester.tap(find.text('Wallet'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('archiveAccount')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('confirmAction')));
+    await settle(tester);
+    expect(find.text('Archived (1)'), findsOneWidget);
+
+    await tester.tap(find.text('Archived (1)'));
+    await settle(tester);
+    await tester.tap(find.text('Restore'));
+    await settle(tester);
+    expect(find.text('Archived (1)'), findsNothing);
+    expect(find.textContaining('750.25'), findsOneWidget);
+  });
+
+  testWidgets('dashboard shows payments due this week', (tester) async {
+    final card = await createAccount(tester, 'Card', Currency.uah, 0);
+    final soon = DateTime.now().add(const Duration(days: 3));
+    await real(
+      tester,
+      () => RecurringRepository(db).create(
+        type: TransactionType.expense,
+        accountId: card,
+        amount: const Money(29900, Currency.uah),
+        start: soon,
+        frequency: RecurrenceFrequency.month,
+        note: 'Gym',
+      ),
+    );
+    await pumpApp(tester, locale: const Locale('en'));
+    await real(
+      tester,
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await settle(tester);
+    expect(find.byKey(const Key('upcomingPayments')), findsOneWidget);
+    expect(find.text('Gym'), findsOneWidget);
   });
 }

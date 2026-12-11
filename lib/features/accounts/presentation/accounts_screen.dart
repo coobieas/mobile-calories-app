@@ -1,4 +1,5 @@
 import 'package:finance_app/app/router.dart';
+import 'package:finance_app/core/money/money.dart';
 import 'package:finance_app/core/widgets/async_value_view.dart';
 import 'package:finance_app/core/widgets/category_icons.dart';
 import 'package:finance_app/core/widgets/dialogs.dart';
@@ -41,42 +42,46 @@ class AccountsScreen extends ConsumerWidget {
       body: AsyncValueView(
         value: ref.watch(accountsWithBalanceProvider),
         data: (accounts) {
-          if (accounts.isEmpty) {
+          final archived =
+              ref.watch(archivedAccountsProvider).value ?? const [];
+          if (accounts.isEmpty && archived.isEmpty) {
             return EmptyState(
               icon: Icons.account_balance_wallet_outlined,
               message: l10n.accountsEmpty,
             );
           }
-          return ListView.separated(
+          return ListView(
             padding: const EdgeInsets.only(bottom: 96),
-            itemCount: accounts.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, index) {
-              final item = accounts[index];
-              final color = item.account.color == null
-                  ? Theme.of(context).colorScheme.primary
-                  : Color(item.account.color!);
-              return ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: color.withValues(alpha: 0.15),
-                  child: Icon(
-                    iconByName(item.account.icon ?? 'account_balance_wallet'),
-                    color: color,
-                  ),
+            children: [
+              for (final (i, item) in accounts.indexed) ...[
+                if (i > 0) const Divider(height: 1),
+                _AccountTile(
+                  item: item,
+                  locale: locale,
+                  onTap: () => _showActions(context, ref, item),
                 ),
-                title: Text(item.account.name),
-                subtitle: Text(item.currency.code),
-                trailing: Text(
-                  item.balance.format(locale: locale),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: item.balance.isNegative
-                        ? Theme.of(context).colorScheme.error
-                        : null,
-                  ),
+              ],
+              if (archived.isNotEmpty)
+                ExpansionTile(
+                  key: const Key('archivedAccounts'),
+                  leading: const Icon(Icons.inventory_2_outlined),
+                  title: Text('${l10n.archivedAccounts} (${archived.length})'),
+                  children: [
+                    for (final item in archived)
+                      _AccountTile(
+                        item: item,
+                        locale: locale,
+                        dimmed: true,
+                        trailingAction: TextButton(
+                          onPressed: () => ref
+                              .read(accountsRepositoryProvider)
+                              .setArchived(item.account.id, archived: false),
+                          child: Text(l10n.unarchive),
+                        ),
+                      ),
+                  ],
                 ),
-                onTap: () => _showActions(context, ref, item),
-              );
-            },
+            ],
           );
         },
       ),
@@ -102,6 +107,18 @@ class AccountsScreen extends ConsumerWidget {
               onTap: () => Navigator.of(context).pop('rename'),
             ),
             ListTile(
+              key: const Key('adjustBalance'),
+              leading: const Icon(Icons.tune),
+              title: Text(l10n.adjustBalance),
+              onTap: () => Navigator.of(context).pop('adjust'),
+            ),
+            ListTile(
+              key: const Key('archiveAccount'),
+              leading: const Icon(Icons.inventory_2_outlined),
+              title: Text(l10n.archiveAccount),
+              onTap: () => Navigator.of(context).pop('archive'),
+            ),
+            ListTile(
               leading: const Icon(Icons.delete_outline),
               title: Text(l10n.delete),
               onTap: () => Navigator.of(context).pop('delete'),
@@ -118,6 +135,17 @@ class AccountsScreen extends ConsumerWidget {
         if (name != null && name.trim().isNotEmpty) {
           await repo.rename(item.account.id, name);
         }
+      case 'adjust':
+        final current = await _askBalance(context, item);
+        if (current != null) await repo.adjustBalance(item.account.id, current);
+      case 'archive':
+        final ok = await confirmAction(
+          context,
+          title: '${l10n.archiveAccount}?',
+          message: l10n.archiveAccountMessage,
+          confirmLabel: l10n.archiveAccount,
+        );
+        if (ok) await repo.setArchived(item.account.id, archived: true);
       case 'delete':
         final ok = await confirmAction(
           context,
@@ -152,5 +180,137 @@ class AccountsScreen extends ConsumerWidget {
         ],
       ),
     ).whenComplete(controller.dispose);
+  }
+
+  Future<Money?> _askBalance(BuildContext context, AccountWithBalance item) {
+    return showDialog<Money>(
+      context: context,
+      builder: (_) => _BalanceDialog(item: item),
+    );
+  }
+}
+
+class _BalanceDialog extends StatefulWidget {
+  const new({required this.item});
+
+  final AccountWithBalance item;
+
+  @override
+  State<_BalanceDialog> createState() => _BalanceDialogState();
+}
+
+class _BalanceDialogState extends State<_BalanceDialog> {
+  late final _controller = TextEditingController(
+    text: widget.item.balance.amount.toString(),
+  );
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final money = Money.tryParse(_controller.text, widget.item.currency);
+    if (money == null) {
+      setState(() => _error = AppLocalizations.of(context).invalidAmount);
+      return;
+    }
+    Navigator.of(context).pop(money);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.adjustBalance),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            key: const Key('balanceField'),
+            controller: _controller,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(
+              decimal: true,
+              signed: true,
+            ),
+            decoration: InputDecoration(
+              labelText: l10n.currentBalance,
+              suffixText: widget.item.currency.code,
+              errorText: _error,
+            ),
+            onSubmitted: (_) => _save(),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.adjustBalanceHint,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          key: const Key('saveBalance'),
+          onPressed: _save,
+          child: Text(l10n.save),
+        ),
+      ],
+    );
+  }
+}
+
+class _AccountTile extends StatelessWidget {
+  const new({
+    required this.item,
+    required this.locale,
+    this.onTap,
+    this.dimmed = false,
+    this.trailingAction,
+  });
+
+  final AccountWithBalance item;
+  final String locale;
+  final VoidCallback? onTap;
+  final bool dimmed;
+  final Widget? trailingAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = dimmed
+        ? theme.colorScheme.outline
+        : (item.account.color == null
+              ? theme.colorScheme.primary
+              : Color(item.account.color!));
+    final balance = Text(
+      item.balance.format(locale: locale),
+      style: theme.textTheme.titleMedium?.copyWith(
+        color: item.balance.isNegative ? theme.colorScheme.error : null,
+      ),
+    );
+    return ListTile(
+      leading: CircleAvatar(
+        backgroundColor: color.withValues(alpha: 0.15),
+        child: Icon(
+          iconByName(item.account.icon ?? 'account_balance_wallet'),
+          color: color,
+        ),
+      ),
+      title: Text(item.account.name),
+      subtitle: trailingAction == null
+          ? Text(item.currency.code)
+          : Text(
+              '${item.currency.code} · ${item.balance.format(locale: locale)}',
+            ),
+      trailing: trailingAction ?? balance,
+      onTap: onTap,
+    );
   }
 }

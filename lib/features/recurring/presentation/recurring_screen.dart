@@ -17,11 +17,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Next date of a rule, for the list.
-final _nextDateProvider = FutureProvider.family<DateTime?, RecurringRuleRow>(
-  (ref, rule) => ref.watch(recurringRepositoryProvider).nextDate(rule),
-);
-
 String frequencyLabel(AppLocalizations l10n, RecurrenceFrequency f) =>
     switch (f) {
       RecurrenceFrequency.day => l10n.everyDay,
@@ -46,22 +41,27 @@ class RecurringScreen extends ConsumerWidget {
         child: const Icon(Icons.add),
       ),
       body: AsyncValueView(
-        value: ref.watch(recurringRulesProvider),
-        data: (rules) => rules.isEmpty
+        value: ref.watch(upcomingRecurringProvider),
+        data: (items) => items.isEmpty
             ? EmptyState(icon: Icons.event_repeat, message: l10n.recurringEmpty)
             : ListView(
                 padding: const EdgeInsets.only(bottom: 96),
-                children: [for (final r in rules) _RuleTile(rule: r)],
+                children: [
+                  for (final p in items)
+                    RecurringRuleTile(rule: p.rule, next: p.next),
+                ],
               ),
       ),
     );
   }
 }
 
-class _RuleTile extends ConsumerWidget {
-  const new({required this.rule});
+/// A recurring rule with its next date; opens the editor on tap.
+class RecurringRuleTile extends ConsumerWidget {
+  const new({required this.rule, required this.next, super.key});
 
   final RecurringRuleRow rule;
+  final DateTime? next;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,14 +69,17 @@ class _RuleTile extends ConsumerWidget {
     final locale = Localizations.localeOf(context);
     final colors = Theme.of(context).colorScheme;
     final categories = ref.watch(allCategoriesProvider).value ?? const [];
-    final accounts = ref.watch(accountsWithBalanceProvider).value ?? const [];
+    final accounts = [
+      ...?ref.watch(accountsWithBalanceProvider).value,
+      ...?ref.watch(archivedAccountsProvider).value,
+    ];
     final category = categories
         .where((c) => c.id == rule.categoryId)
         .firstOrNull;
     final account = accounts
         .where((a) => a.account.id == rule.accountId)
         .firstOrNull;
-    final next = ref.watch(_nextDateProvider(rule)).value;
+    final next = this.next;
     final income = rule.type == TransactionType.income;
     final amount = Money(
       rule.amountMinor,
@@ -88,7 +91,6 @@ class _RuleTile extends ConsumerWidget {
             ? categoryDisplayName(category, locale.languageCode)
             : (income ? l10n.income : l10n.expense));
     return ListTile(
-      key: ValueKey(rule.id),
       leading: Icon(
         category == null ? Icons.event_repeat : iconByName(category.icon),
         color: category?.color == null ? null : Color(category!.color!),
@@ -198,7 +200,6 @@ class _RecurringEditorState extends ConsumerState<_RecurringEditor> {
         );
       }
       final created = await repo.createDue(DateTime.now());
-      ref.invalidate(_nextDateProvider);
       if (!mounted) return;
       if (created > 0) showMessage(context, l10n.recurringCreated(created));
       Navigator.of(context).pop();
@@ -217,7 +218,6 @@ class _RecurringEditorState extends ConsumerState<_RecurringEditor> {
     );
     if (!ok || !mounted) return;
     await ref.read(recurringRepositoryProvider).delete(_rule!.id);
-    ref.invalidate(_nextDateProvider);
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -234,7 +234,15 @@ class _RecurringEditorState extends ConsumerState<_RecurringEditor> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final accounts = ref.watch(accountsWithBalanceProvider).value;
+    final active = ref.watch(accountsWithBalanceProvider).value;
+    final archived = ref.watch(archivedAccountsProvider).value ?? const [];
+    final accounts = active == null
+        ? null
+        : [
+            ...active,
+            for (final a in archived)
+              if (a.account.id == _accountId) a,
+          ];
     return Scaffold(
       appBar: AppBar(
         title: Text(_rule == null ? l10n.recurringAdd : l10n.recurringEdit),

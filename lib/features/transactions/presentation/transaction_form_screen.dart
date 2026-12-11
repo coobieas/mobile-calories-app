@@ -215,7 +215,17 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final accounts = ref.watch(accountsWithBalanceProvider).value;
+    final active = ref.watch(accountsWithBalanceProvider).value;
+    final archived = ref.watch(archivedAccountsProvider).value ?? const [];
+    // An archived account stays selectable for operations already on it, so
+    // editing one never moves it to another account.
+    final accounts = active == null
+        ? null
+        : [
+            ...active,
+            for (final a in archived)
+              if (a.account.id == _accountId || a.account.id == _toAccountId) a,
+          ];
     final categories = ref.watch(categoriesProvider).value ?? const [];
 
     return Scaffold(

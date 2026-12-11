@@ -115,4 +115,24 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  test('upcoming payments are sorted and follow new operations', () async {
+    await rent(start: DateTime(2027, 3));
+    await repo.create(
+      type: TransactionType.income,
+      accountId: card,
+      amount: const Money(100, Currency.uah),
+      start: DateTime(2026, 11, 20),
+      frequency: RecurrenceFrequency.week,
+    );
+    var upcoming = await repo.watchUpcoming().first;
+    expect(upcoming.map((p) => p.next), [
+      DateTime(2026, 11, 20),
+      DateTime(2027, 3),
+    ]);
+
+    await repo.createDue(DateTime(2026, 11, 28));
+    upcoming = await repo.watchUpcoming().first;
+    expect(upcoming.first.next, DateTime(2026, 12, 4));
+  });
 }

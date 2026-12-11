@@ -5,3 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 final accountsWithBalanceProvider = StreamProvider<List<AccountWithBalance>>(
   (ref) => ref.watch(accountsRepositoryProvider).watchAllWithBalance(),
 );
+
+final archivedAccountsProvider = StreamProvider<List<AccountWithBalance>>(
+  (ref) => ref.watch(accountsRepositoryProvider).watchArchived(),
+);

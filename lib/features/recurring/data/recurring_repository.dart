@@ -15,6 +15,15 @@ final recurringRulesProvider = StreamProvider<List<RecurringRuleRow>>(
   (ref) => ref.watch(recurringRepositoryProvider).watchAll(),
 );
 
+/// Active rules with the date of their next operation (`null` once ended),
+/// soonest first. Updates when rules or operations change.
+final upcomingRecurringProvider = StreamProvider<List<UpcomingPayment>>(
+  (ref) => ref.watch(recurringRepositoryProvider).watchUpcoming(),
+);
+
+/// A rule and the day its next operation will be recorded.
+typedef UpcomingPayment = ({RecurringRuleRow rule, DateTime? next});
+
 /// Local noon of [day]: far enough from midnight that the stored UTC instant
 /// maps back to the same calendar day after a time-zone change.
 DateTime _noon(DateTime day) => DateTime(day.year, day.month, day.day, 12);
@@ -42,6 +51,39 @@ class RecurringRepository {
           ..where((r) => r.deletedAt.isNull())
           ..orderBy([(r) => OrderingTerm.asc(r.createdAt)]))
         .watch();
+  }
+
+  Stream<List<UpcomingPayment>> watchUpcoming() {
+    // One query over rules and operations: it re-runs when either changes,
+    // because creating an operation moves a rule's next date.
+    return _db
+        .customSelect(
+          '''
+SELECT r.*,
+       (SELECT MAX(t.occurred_at) FROM transactions t
+        WHERE t.recurring_rule_id = r.id) AS last_created
+FROM recurring_rules r
+WHERE r.deleted_at IS NULL
+ORDER BY r.created_at
+''',
+          readsFrom: {_db.recurringRules, _db.transactions},
+        )
+        .watch()
+        .map((rows) {
+          final result = [
+            for (final row in rows)
+              () {
+                final rule = _db.recurringRules.map(row.data);
+                return (
+                  rule: rule,
+                  next: _next(rule, row.readNullable<DateTime>('last_created')),
+                );
+              }(),
+          ];
+          final far = DateTime(9999);
+          return result
+            ..sort((a, b) => (a.next ?? far).compareTo(b.next ?? far));
+        });
   }
 
   Future<String> create({
@@ -168,15 +210,15 @@ class RecurringRepository {
 
   /// Date the next operation of [rule] will be created on, or `null` when the
   /// rule has ended.
-  Future<DateTime?> nextDate(RecurringRuleRow rule) async {
-    final last = await _lastCreated(rule.id);
+  Future<DateTime?> nextDate(RecurringRuleRow rule) async =>
+      _next(rule, await _lastCreated(rule.id));
+
+  static DateTime? _next(RecurringRuleRow rule, DateTime? lastCreated) {
     final schedule = scheduleOf(rule);
-    if (last == null) {
-      return schedule.nextAfter(
-        schedule.occurrence(0).subtract(const Duration(days: 1)),
-      );
-    }
-    return schedule.nextAfter(last.toLocal());
+    return schedule.nextAfter(
+      lastCreated?.toLocal() ??
+          schedule.occurrence(0).subtract(const Duration(days: 1)),
+    );
   }
 
   Future<DateTime?> _lastCreated(String ruleId) {
