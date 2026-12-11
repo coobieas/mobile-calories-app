@@ -1,0 +1,226 @@
+{
+  "@@locale": "en",
+  "account": "Account",
+  "accountCurrency": "Currency",
+  "accountInitialBalance": "Initial balance",
+  "accountName": "Name",
+  "accountTypeBank": "Bank account",
+  "accountTypeCard": "Card",
+  "accountTypeCash": "Cash",
+  "accountTypeSavings": "Savings",
+  "accountsAdd": "Add account",
+  "accountsEmpty": "No accounts yet. Add your first one.",
+  "addBudget": "Add budget",
+  "addCategory": "Add category",
+  "addSubcategory": "Add subcategory",
+  "adjustBalance": "Correct balance",
+  "adjustBalanceHint": "Enter how much is on the account now. The starting balance changes so that the total matches; reports are not affected.",
+  "allExpenses": "All expenses",
+  "amount": "Amount",
+  "appLock": "App lock",
+  "appLockHint": "Fingerprint, face or device passcode",
+  "appTitle": "Finance",
+  "appVersion": "Version",
+  "archive": "Archive",
+  "archiveAccount": "Archive",
+  "archiveAccountMessage": "The account is hidden from lists and from the total balance. Its operations stay; you can restore it later.",
+  "archiveCategory": "Archive category?",
+  "archiveCategoryMessage": "It disappears from pickers. Past transactions keep it.",
+  "archivedAccounts": "Archived",
+  "backupCreated": "Backup saved",
+  "backupExplanation": "Your data is stored only on this phone. Save an encrypted backup to Files, iCloud Drive, Google Drive or send it to yourself, so you can restore it on a new phone.",
+  "backupLast": "Last backup: {date}",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "No backups yet",
+  "backupPasswordHint": "The backup is encrypted with this password. Without it the file cannot be restored.",
+  "backupPasswordTitle": "Backup password",
+  "backupReminderBody": "Data lives only on this phone. Tap to save a copy.",
+  "backupReminderTitle": "Time to make a backup",
+  "backupSubtitle": "Backup, restore, CSV export",
+  "backupTitle": "Backup and export",
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Over by {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetUsedPercent": "{percent}% used",
+  "@budgetUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgets": "Budgets",
+  "budgetsEmpty": "No budgets yet. Set a monthly limit for a category or all expenses.",
+  "cancel": "Cancel",
+  "categories": "Categories",
+  "category": "Category",
+  "clearSearch": "Clear",
+  "colorOption": "Colour {index}",
+  "@colorOption": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "createBackup": "Create backup",
+  "csvDate": "Date",
+  "csvType": "Type",
+  "currentBalance": "Current balance",
+  "dashboardRecent": "Recent transactions",
+  "dashboardTotal": "Total balance",
+  "dashboardUpcoming": "Upcoming payments",
+  "delete": "Delete",
+  "deleteAccount": "Delete account?",
+  "deleteAccountMessage": "The account disappears from the list. Its transactions stay in history.",
+  "deleteBudget": "Delete budget?",
+  "deleteTransaction": "Delete transaction?",
+  "editBudget": "Edit budget",
+  "editCategory": "Edit category",
+  "editTransaction": "Edit transaction",
+  "errorGeneric": "Something went wrong",
+  "everyDay": "Every day",
+  "everyMonth": "Every month",
+  "everyWeek": "Every week",
+  "everyYear": "Every year",
+  "exchangeRates": "Exchange rates",
+  "expense": "Expense",
+  "expensesByCategory": "Expenses by category",
+  "exportCsvAll": "Export all transactions to CSV",
+  "exportCsvMonth": "Export this month to CSV",
+  "fromAccount": "From account",
+  "income": "Income",
+  "incomeVsExpenses": "Income and expenses by month",
+  "invalidAmount": "Enter a valid amount",
+  "language": "Language",
+  "languageSystem": "System",
+  "lockAfter": "Lock after",
+  "lockImmediately": "Immediately",
+  "lockMinutes": "{minutes} min",
+  "@lockMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "lockReason": "Unlock your finances",
+  "lockTitle": "Finances are locked",
+  "lockUnlock": "Unlock",
+  "lockUnsupported": "Set up a screen lock on this device first",
+  "manualRate": "Manual rate for today",
+  "missingRatesHint": "Some amounts are not converted yet: no exchange rate. Connect to the internet or set the rate manually.",
+  "monthExpenses": "Expenses this month",
+  "monthIncome": "Income this month",
+  "monthlyLimit": "Monthly limit",
+  "navAccounts": "Accounts",
+  "navDashboard": "Overview",
+  "navReports": "Reports",
+  "navSettings": "Settings",
+  "navTransactions": "Transactions",
+  "needAccountFirst": "Add an account first",
+  "net": "Balance",
+  "noExpenses": "No expenses this month",
+  "note": "Note",
+  "ok": "OK",
+  "password": "Password",
+  "passwordMismatch": "Passwords don't match",
+  "passwordRepeat": "Repeat password",
+  "passwordTooShort": "At least {count} characters",
+  "@passwordTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyPolicy": "Privacy policy",
+  "privacyText": "Your financial data stays on your device.\n\n• Accounts, transactions, categories and budgets are stored only on this phone, in an encrypted database. The encryption key is kept in the iOS Keychain or Android Keystore.\n• The app has no accounts, no ads and no analytics. Your data is not sent to us or to third parties.\n• To convert currencies, the app downloads public exchange rates from frankfurter.dev. The request contains only currency codes, never your amounts or notes.\n• Backups and CSV files are created only when you ask, and you choose where to save them. Backups are encrypted with your password.\n• Deleting the app deletes all data on the phone. Keep a backup if you want to restore it later.\n\nQuestions: see the contact in the store listing.",
+  "ratesFailed": "Could not update rates. Check the internet connection.",
+  "ratesLastUpdated": "Updated {date}",
+  "@ratesLastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ratesNeverUpdated": "Rates have not been downloaded yet",
+  "ratesNoForeignAccounts": "All accounts are in the main currency.",
+  "ratesNothingToUpdate": "Nothing to update",
+  "ratesSourceNote": "Rates: frankfurter.dev (central bank reference rates), downloaded once a day. A manual rate overrides the downloaded one for that day.",
+  "ratesUpdated": "Rates updated",
+  "receivedAmount": "Amount received",
+  "recurring": "Recurring payments",
+  "recurringAdd": "Add recurring payment",
+  "recurringBackfill": "Payments from past dates up to today will be added right away.",
+  "recurringCreated": "{count, plural, =1{1 recurring operation recorded} other{{count} recurring operations recorded}}",
+  "@recurringCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurringDelete": "Stop this recurring payment?",
+  "recurringDeleteHint": "Operations already recorded stay.",
+  "recurringEdit": "Edit recurring payment",
+  "recurringEmpty": "No recurring payments. Add rent, subscriptions or salary and they will be recorded automatically.",
+  "recurringEnded": "Finished",
+  "recurringNext": "Next: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringRepeat": "Repeats",
+  "recurringStart": "First payment",
+  "refresh": "Refresh",
+  "rename": "Rename",
+  "requiredField": "Required",
+  "restore": "Restore",
+  "restoreBackup": "Restore from backup",
+  "restoreConfirmBody": "All current data on this phone will be replaced with the backup.",
+  "restoreConfirmTitle": "Replace all data?",
+  "restoreDone": "Data restored",
+  "restoreInvalidFile": "This is not a backup file or it is damaged",
+  "restoreNewerVersion": "The backup was made by a newer version. Update the app.",
+  "restoreWrongPassword": "Wrong password",
+  "save": "Save",
+  "searchHint": "Note, category, account or amount",
+  "searchNothing": "Nothing found",
+  "searchTransactions": "Search",
+  "settingsAbout": "About",
+  "settingsBaseCurrency": "Main currency",
+  "settingsData": "Data",
+  "settingsGeneral": "General",
+  "settingsSecurity": "Security",
+  "tapToSetManualRate": "Tap to set manually",
+  "toAccount": "To account",
+  "transactionsAdd": "Add transaction",
+  "transactionsEmpty": "No transactions yet.",
+  "transfer": "Transfer",
+  "unarchive": "Restore",
+  "uncategorized": "No category"
+}
