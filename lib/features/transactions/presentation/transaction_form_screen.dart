@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:finance_app/app/router.dart';
 import 'package:finance_app/core/db/app_database.dart';
 import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/db/tables.dart';
@@ -19,12 +20,14 @@ import 'package:material_ui/material_ui.dart';
 
 enum EntryKind { expense, income, transfer }
 
-/// Adds a new operation or edits an existing one ([transactionId]).
+/// Adds a new operation, edits an existing one ([transactionId]) or starts a
+/// new one as a copy of another ([copyOf]) dated now.
 class TransactionFormScreen extends ConsumerStatefulWidget {
-  const new({this.transactionId, this.initialKind, super.key});
+  const new({this.transactionId, this.initialKind, this.copyOf, super.key});
 
   final String? transactionId;
   final EntryKind? initialKind;
+  final String? copyOf;
 
   @override
   ConsumerState<TransactionFormScreen> createState() =>
@@ -53,7 +56,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
   @override
   void initState() {
     super.initState();
-    if (_isEditing) {
+    if (_isEditing || widget.copyOf != null) {
       unawaited(_load());
     } else {
       _loaded = true;
@@ -62,7 +65,7 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
 
   Future<void> _load() async {
     final repo = ref.read(transactionsRepositoryProvider);
-    final row = await repo.findById(widget.transactionId!);
+    final row = await repo.findById(widget.transactionId ?? widget.copyOf!);
     if (!mounted) return;
     if (row == null) {
       context.pop();
@@ -91,6 +94,11 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       _amount.text = _plain(row.amountMinor, row.currency);
       _date = row.occurredAt.toLocal();
       _note.text = row.note ?? '';
+    }
+    if (!_isEditing) {
+      // A copy is a new operation: new transfer group, dated now.
+      _transferGroupId = null;
+      _date = DateTime.now();
     }
     setState(() => _loaded = true);
   }
@@ -227,13 +235,34 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
               if (a.account.id == _accountId || a.account.id == _toAccountId) a,
           ];
     final categories = ref.watch(categoriesProvider).value ?? const [];
+    // The operation's account was deleted: saving would move the operation
+    // to another account, so it can only be deleted.
+    final accountGone =
+        _isEditing &&
+        _loaded &&
+        accounts != null &&
+        (_find(accounts, _accountId) == null ||
+            (_kind == EntryKind.transfer &&
+                _find(accounts, _toAccountId) == null));
 
     return Scaffold(
       appBar: AppBar(
         title: Text(_isEditing ? l10n.editTransaction : l10n.transactionsAdd),
         actions: [
           // Always reachable, even with the keyboard open.
-          if (accounts != null && accounts.isNotEmpty && _loaded)
+          if (_isEditing && _loaded && !accountGone)
+            IconButton(
+              key: const Key('copyTransaction'),
+              tooltip: l10n.repeatTransaction,
+              icon: const Icon(Icons.copy_outlined),
+              onPressed: () => context.pushReplacement(
+                Routes.copyTransaction(widget.transactionId!),
+              ),
+            ),
+          if (accounts != null &&
+              accounts.isNotEmpty &&
+              _loaded &&
+              !accountGone)
             IconButton(
               key: const Key('saveTransaction'),
               tooltip: l10n.save,
@@ -251,6 +280,16 @@ class _TransactionFormScreenState extends ConsumerState<TransactionFormScreen> {
       ),
       body: (!_loaded || accounts == null)
           ? const Center(child: CircularProgressIndicator())
+          : accountGone
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  l10n.accountDeletedOperation,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            )
           : accounts.isEmpty
           ? Center(child: Text(l10n.needAccountFirst))
           : _buildForm(context, l10n, accounts, categories),

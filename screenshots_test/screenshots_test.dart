@@ -14,6 +14,7 @@ import 'package:finance_app/features/accounts/data/accounts_repository.dart';
 import 'package:finance_app/features/budgets/data/budgets_repository.dart';
 import 'package:finance_app/features/rates/data/exchange_rates_repository.dart';
 import 'package:finance_app/features/rates/data/rates_service.dart';
+import 'package:finance_app/features/recurring/data/recurring_repository.dart';
 import 'package:finance_app/features/security/data/device_authenticator.dart';
 import 'package:finance_app/features/settings/data/settings_repository.dart';
 import 'package:finance_app/features/transactions/data/transactions_repository.dart';
@@ -138,6 +139,23 @@ Future<void> seed(AppDatabase db) async {
 
   await SettingsRepository(db).markBackupDone(nowUtc());
 
+  final recurring = RecurringRepository(db);
+  for (final (key, amount, days, note) in [
+    ('communication', 25000, 2, 'Интернет'),
+    ('entertainment', 19900, 5, 'Музыка'),
+    ('housing', 1200000, 20, 'Аренда'),
+  ]) {
+    await recurring.create(
+      type: TransactionType.expense,
+      accountId: card,
+      amount: Money(amount, uah),
+      start: now.add(Duration(days: days)),
+      frequency: RecurrenceFrequency.month,
+      categoryId: cat(key),
+      note: note,
+    );
+  }
+
   final budgets = BudgetsRepository(db);
   await budgets.create(
     limit: const Money(800000, uah),
@@ -225,6 +243,12 @@ void main() {
       await tester.enterText(find.byKey(const Key('amountField')), '245,90');
       await tester.tap(find.text('Продукты'));
       await shot('5_new_expense');
+      await tester.tap(find.byType(BackButton));
+      await settle(tester);
+      await tester.tap(find.text('Настройки').last);
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('openRecurring')));
+      await shot('6_recurring');
     });
   }
 }

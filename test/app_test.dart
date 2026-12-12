@@ -562,4 +562,59 @@ void main() {
     expect(find.textContaining('Latte'), findsOneWidget);
     expect(find.textContaining('Bus'), findsNothing);
   });
+
+  testWidgets('repeats an operation today', (tester) async {
+    final card = await createAccount(tester, 'Card', Currency.uah, 0);
+    await real(
+      tester,
+      () => TransactionsRepository(db).add(
+        type: TransactionType.expense,
+        accountId: card,
+        amount: const Money(4500, Currency.uah),
+        occurredAt: DateTime.now().subtract(const Duration(days: 40)),
+        categoryId: stableId('category:cafe'),
+        note: 'Coffee beans',
+      ),
+    );
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.textContaining('Coffee beans'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('copyTransaction')));
+    await settle(tester);
+    expect(find.text('Add transaction'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('saveTransaction')));
+    await settle(tester);
+
+    final rows = await real(tester, () => db.select(db.transactions).get());
+    expect(rows, hasLength(2));
+    final copy = rows.firstWhere(
+      (t) => DateTime.now().difference(t.occurredAt).inDays < 1,
+    );
+    expect(copy.amountMinor, 4500);
+    expect(copy.note, 'Coffee beans');
+    expect(copy.categoryId, stableId('category:cafe'));
+  });
+
+  testWidgets('an operation of a deleted account can only be deleted', (
+    tester,
+  ) async {
+    final old = await createAccount(tester, 'Old', Currency.uah, 0);
+    await createAccount(tester, 'New', Currency.uah, 0);
+    await real(tester, () async {
+      await TransactionsRepository(db).add(
+        type: TransactionType.expense,
+        accountId: old,
+        amount: const Money(100, Currency.uah),
+        occurredAt: DateTime.now(),
+        note: 'Legacy',
+      );
+      await AccountsRepository(db).delete(old);
+    });
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.textContaining('Legacy'));
+    await settle(tester);
+    expect(find.textContaining('deleted account'), findsOneWidget);
+    expect(find.byKey(const Key('saveTransaction')), findsNothing);
+    expect(find.byKey(const Key('deleteTransaction')), findsOneWidget);
+  });
 }

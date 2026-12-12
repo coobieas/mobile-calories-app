@@ -16,6 +16,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accountCurrency => 'Валюта';
 
   @override
+  String get accountDeletedOperation =>
+      'Операция относится к удалённому счёту. Её можно только удалить.';
+
+  @override
   String get accountInitialBalance => 'Начальный остаток';
 
   @override
@@ -436,6 +440,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rename => 'Переименовать';
+
+  @override
+  String get repeatTransaction => 'Повторить сегодня';
 
   @override
   String get requiredField => 'Обязательное поле';

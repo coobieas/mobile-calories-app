@@ -110,6 +110,12 @@ abstract class AppLocalizations {
   /// **'Currency'**
   String get accountCurrency;
 
+  /// No description provided for @accountDeletedOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'This operation belongs to a deleted account. It can only be deleted.'**
+  String get accountDeletedOperation;
+
   /// No description provided for @accountInitialBalance.
   ///
   /// In en, this message translates to:
@@ -871,6 +877,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename'**
   String get rename;
+
+  /// No description provided for @repeatTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat today'**
+  String get repeatTransaction;
 
   /// No description provided for @requiredField.
   ///

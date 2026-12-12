@@ -23,6 +23,7 @@ abstract final class Routes {
   static const settings = '/settings';
   static const newTransaction = '/transaction/new';
   static String editTransaction(String id) => '/transaction/$id';
+  static String copyTransaction(String id) => '/transaction/new?copy=$id';
   static const categories = '/categories';
   static const budgets = '/budgets';
   static const rates = '/rates';
@@ -61,6 +62,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           initialKind: state.extra is EntryKind
               ? state.extra! as EntryKind
               : null,
+          copyOf: state.uri.queryParameters['copy'],
         ),
       ),
       GoRoute(

@@ -16,6 +16,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCurrency => 'Currency';
 
   @override
+  String get accountDeletedOperation =>
+      'This operation belongs to a deleted account. It can only be deleted.';
+
+  @override
   String get accountInitialBalance => 'Initial balance';
 
   @override
@@ -435,6 +439,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rename => 'Rename';
+
+  @override
+  String get repeatTransaction => 'Repeat today';
 
   @override
   String get requiredField => 'Required';
