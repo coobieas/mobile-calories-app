@@ -1,0 +1,22 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - lib/l10n/app_localizations*.dart
+    - test/core/db/generated/**
+    - android/**
+    - ios/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Docs are required for core/ APIs by review, not on every widget.
+    public_member_api_docs: false
+    # Long SQL strings and seed tables read better unwrapped.
+    lines_longer_than_80_chars: false
+    # Riverpod provider types are long and add nothing over the initializer.
+    specify_nonobvious_property_types: false
