@@ -513,6 +513,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toAccount => 'To account';
 
   @override
+  String get transactionDeleted => 'Operation deleted';
+
+  @override
   String get transactionsAdd => 'Add transaction';
 
   @override
@@ -526,6 +529,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uncategorized => 'No category';
+
+  @override
+  String get undo => 'Undo';
 
   @override
   String get welcomeBody =>

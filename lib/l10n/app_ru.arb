@@ -151,11 +151,13 @@
   "settingsSecurity": "Безопасность",
   "tapToSetManualRate": "Нажмите, чтобы задать вручную",
   "toAccount": "На счёт",
+  "transactionDeleted": "Операция удалена",
   "transactionsAdd": "Добавить операцию",
   "transactionsEmpty": "Операций пока нет.",
   "transfer": "Перевод",
   "unarchive": "Вернуть",
   "uncategorized": "Без категории",
+  "undo": "Отменить",
   "welcomeBody": "Выберите валюту для итогов и отчётов, затем добавьте первый счёт: карту, наличные или накопления.",
   "welcomeTitle": "Добро пожаловать!"
 }

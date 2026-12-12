@@ -516,6 +516,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get toAccount => 'На счёт';
 
   @override
+  String get transactionDeleted => 'Операция удалена';
+
+  @override
   String get transactionsAdd => 'Добавить операцию';
 
   @override
@@ -529,6 +532,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get uncategorized => 'Без категории';
+
+  @override
+  String get undo => 'Отменить';
 
   @override
   String get welcomeBody =>

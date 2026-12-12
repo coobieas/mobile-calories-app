@@ -231,11 +231,13 @@
   "settingsSecurity": "Security",
   "tapToSetManualRate": "Tap to set manually",
   "toAccount": "To account",
+  "transactionDeleted": "Operation deleted",
   "transactionsAdd": "Add transaction",
   "transactionsEmpty": "No transactions yet.",
   "transfer": "Transfer",
   "unarchive": "Restore",
   "uncategorized": "No category",
+  "undo": "Undo",
   "welcomeBody": "Choose the currency for totals and reports, then add your first account: a card, cash or savings.",
   "welcomeTitle": "Welcome!"
 }

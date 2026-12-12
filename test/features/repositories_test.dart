@@ -190,6 +190,34 @@ void main() {
     expect(await accounts.watchArchived().first, isEmpty);
   });
 
+  test('restore undoes exactly the last deletion', () async {
+    final card = await createAccount('Card', Currency.uah);
+    final cash = await createAccount('Cash', Currency.uah);
+    final id = await transactions.addTransfer(
+      fromAccountId: card,
+      toAccountId: cash,
+      sent: const Money(1000, Currency.uah),
+      occurredAt: day,
+    );
+    final legs = await transactions.transferLegs(id);
+    await transactions.delete(legs.last.id);
+    expect(await balances(), {'Card': 0, 'Cash': 0});
+
+    await transactions.restore(legs.last.id);
+    expect(await balances(), {'Card': -1000, 'Cash': 1000});
+
+    // An operation deleted earlier is not brought back with another one.
+    final a = await transactions.add(
+      type: TransactionType.expense,
+      accountId: card,
+      amount: const Money(1, Currency.uah),
+      occurredAt: day,
+    );
+    await transactions.delete(a);
+    await transactions.restore(legs.first.id); // not deleted: no-op
+    expect(await transactions.findById(a), isNull);
+  });
+
   test('balances stream updates live', () async {
     final card = await createAccount('Card', Currency.uah);
     final stream = accounts.watchAllWithBalance().map(

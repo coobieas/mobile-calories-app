@@ -2,7 +2,6 @@ import 'package:finance_app/app/router.dart';
 import 'package:finance_app/core/db/app_database.dart';
 import 'package:finance_app/core/utils/dates.dart';
 import 'package:finance_app/core/widgets/async_value_view.dart';
-import 'package:finance_app/core/widgets/dialogs.dart';
 import 'package:finance_app/core/widgets/month_switcher.dart';
 import 'package:finance_app/features/categories/data/categories_repository.dart';
 import 'package:finance_app/features/transactions/data/transactions_repository.dart';
@@ -62,11 +61,24 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     setState(() => _query = null);
   }
 
-  Future<bool> _confirmDelete(TransactionDetails item) async {
+  /// Deletes right away and offers to undo, instead of asking first.
+  Future<void> _deleteWithUndo(TransactionDetails item) async {
     final l10n = AppLocalizations.of(context);
-    final ok = await confirmAction(context, title: l10n.deleteTransaction);
-    if (ok) await ref.read(transactionsRepositoryProvider).delete(item.id);
-    return ok;
+    final repo = ref.read(transactionsRepositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    await repo.delete(item.id);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(l10n.transactionDeleted),
+          action: SnackBarAction(
+            key: const Key('undoDelete'),
+            label: l10n.undo,
+            onPressed: () => repo.restore(item.id),
+          ),
+        ),
+      );
   }
 
   List<TransactionDetails> _applyFilter(List<TransactionDetails> items) {
@@ -192,7 +204,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                   color: Theme.of(context).colorScheme.errorContainer,
                   child: const Icon(Icons.delete_outline),
                 ),
-                confirmDismiss: (_) => _confirmDelete(item),
+                onDismissed: (_) => _deleteWithUndo(item),
                 child: TransactionTile(item: item, showDate: false),
               ),
             );

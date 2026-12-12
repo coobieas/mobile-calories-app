@@ -635,4 +635,30 @@ void main() {
     expect(find.byKey(const Key('saveTransaction')), findsNothing);
     expect(find.byKey(const Key('deleteTransaction')), findsOneWidget);
   });
+
+  testWidgets('swipe deletes an operation with undo', (tester) async {
+    final card = await createAccount(tester, 'Card', Currency.uah, 0);
+    await real(
+      tester,
+      () => TransactionsRepository(db).add(
+        type: TransactionType.expense,
+        accountId: card,
+        amount: const Money(4200, Currency.uah),
+        occurredAt: DateTime.now(),
+        note: 'Snack',
+      ),
+    );
+    await pumpApp(tester, locale: const Locale('en'));
+    await tester.tap(find.text('Transactions').last);
+    await settle(tester);
+
+    await tester.drag(find.textContaining('Snack'), const Offset(-600, 0));
+    await settle(tester);
+    expect(find.text('Operation deleted'), findsOneWidget);
+    expect(find.textContaining('Snack'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('undoDelete')));
+    await settle(tester);
+    expect(find.textContaining('Snack'), findsOneWidget);
+  });
 }
