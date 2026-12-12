@@ -12,6 +12,7 @@ import 'package:finance_app/features/accounts/domain/account_with_balance.dart';
 import 'package:finance_app/features/accounts/presentation/accounts_providers.dart';
 import 'package:finance_app/features/categories/data/categories_repository.dart';
 import 'package:finance_app/features/recurring/data/recurring_repository.dart';
+import 'package:finance_app/features/recurring/domain/schedule.dart';
 import 'package:finance_app/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -161,6 +162,22 @@ class _RecurringEditorState extends ConsumerState<_RecurringEditor> {
   late final _note = TextEditingController(text: _rule?.note);
   bool _saving = false;
 
+  /// When the edited rule last recorded an operation.
+  DateTime? _lastCreated;
+
+  @override
+  void initState() {
+    super.initState();
+    final rule = _rule;
+    if (rule != null) {
+      unawaited(
+        ref.read(recurringRepositoryProvider).lastCreated(rule.id).then((d) {
+          if (mounted) setState(() => _lastCreated = d);
+        }),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _amount.dispose();
@@ -290,13 +307,15 @@ class _RecurringEditorState extends ConsumerState<_RecurringEditor> {
         if (c.kind == kind) c,
     ];
     final today = DateTime.now();
-    final backfill =
-        DateTime(
-          _start.year,
-          _start.month,
-          _start.day,
-        ).isBefore(DateTime(today.year, today.month, today.day)) &&
-        _rule == null;
+    // Preview of what saving will do with the current values, so moving the
+    // date of a rule that has already paid this period is visible up front.
+    final schedule = Schedule(start: _start, frequency: _frequency);
+    final dueNow = schedule.between(after: _lastCreated, until: today);
+    final next = RecurringRepository.nextOccurrence(
+      schedule,
+      dueNow.isNotEmpty ? dueNow.last : _lastCreated,
+    );
+    final dateFormat = DateFormat.yMMMd(locale.toLanguageTag());
 
     return Form(
       key: _formKey,
@@ -384,14 +403,25 @@ class _RecurringEditorState extends ConsumerState<_RecurringEditor> {
             ),
             onTap: _pickStart,
           ),
-          if (backfill)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Text(
-                l10n.recurringBackfill,
-                style: Theme.of(context).textTheme.bodySmall,
+          Padding(
+            key: const Key('recurringPreview'),
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              dueNow.isNotEmpty
+                  ? l10n.recurringWillCreate(
+                      dueNow.length,
+                      dateFormat.format(dueNow.first),
+                    )
+                  : (next == null
+                        ? l10n.recurringEnded
+                        : l10n.recurringNext(dateFormat.format(next))),
+              style: TextStyle(
+                color: dueNow.isNotEmpty
+                    ? Theme.of(context).colorScheme.tertiary
+                    : null,
               ),
             ),
+          ),
           Text(l10n.category, style: Theme.of(context).textTheme.labelLarge),
           const SizedBox(height: 8),
           Wrap(

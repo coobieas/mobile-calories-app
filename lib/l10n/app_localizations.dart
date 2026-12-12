@@ -806,12 +806,6 @@ abstract class AppLocalizations {
   /// **'Add recurring payment'**
   String get recurringAdd;
 
-  /// No description provided for @recurringBackfill.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments from past dates up to today will be added right away.'**
-  String get recurringBackfill;
-
   /// No description provided for @recurringCreated.
   ///
   /// In en, this message translates to:
@@ -865,6 +859,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First payment'**
   String get recurringStart;
+
+  /// No description provided for @recurringWillCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment will be recorded right away ({date})} other{{count} payments will be recorded right away, the first on {date}}}'**
+  String recurringWillCreate(int count, String date);
 
   /// No description provided for @refresh.
   ///

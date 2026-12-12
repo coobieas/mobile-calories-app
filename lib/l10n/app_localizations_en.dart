@@ -393,10 +393,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recurringAdd => 'Add recurring payment';
 
   @override
-  String get recurringBackfill =>
-      'Payments from past dates up to today will be added right away.';
-
-  @override
   String recurringCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -433,6 +429,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recurringStart => 'First payment';
+
+  @override
+  String recurringWillCreate(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments will be recorded right away, the first on $date',
+      one: '1 payment will be recorded right away ($date)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refresh => 'Refresh';

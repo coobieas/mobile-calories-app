@@ -174,7 +174,6 @@
   "receivedAmount": "Amount received",
   "recurring": "Recurring payments",
   "recurringAdd": "Add recurring payment",
-  "recurringBackfill": "Payments from past dates up to today will be added right away.",
   "recurringCreated": "{count, plural, =1{1 recurring operation recorded} other{{count} recurring operations recorded}}",
   "@recurringCreated": {
     "placeholders": {
@@ -198,6 +197,17 @@
   },
   "recurringRepeat": "Repeats",
   "recurringStart": "First payment",
+  "recurringWillCreate": "{count, plural, =1{1 payment will be recorded right away ({date})} other{{count} payments will be recorded right away, the first on {date}}}",
+  "@recurringWillCreate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "refresh": "Refresh",
   "rename": "Rename",
   "repeatTransaction": "Repeat today",

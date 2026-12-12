@@ -407,6 +407,11 @@ void main() {
     await settle(tester);
     expect(find.text('Enter a valid amount'), findsOneWidget);
 
+    // Starting today records the first payment right away.
+    expect(
+      find.textContaining('1 payment will be recorded right away'),
+      findsOneWidget,
+    );
     await tester.enterText(find.byKey(const Key('recurringAmount')), '199');
     await tester.enterText(find.byKey(const Key('recurringNote')), 'Music');
     await tester.dragUntilVisible(
@@ -426,6 +431,19 @@ void main() {
 
     expect(find.text('Music'), findsOneWidget);
     expect(find.textContaining('Every month'), findsOneWidget);
+
+    // Editing shows the next date, after the payment already recorded.
+    await tester.tap(find.text('Music'));
+    await settle(tester);
+    await real(
+      tester,
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await settle(tester);
+    expect(find.textContaining('Next: '), findsOneWidget);
+    expect(find.textContaining('right away'), findsNothing);
+    await tester.tap(find.byType(CloseButton));
+    await settle(tester);
     final rows = await real(tester, () => db.select(db.transactions).get());
     expect(rows.single.amountMinor, 19900);
     expect(rows.single.recurringRuleId, isNotNull);

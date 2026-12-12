@@ -393,10 +393,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recurringAdd => 'Новый регулярный платёж';
 
   @override
-  String get recurringBackfill =>
-      'Платежи за прошедшие даты до сегодня добавятся сразу.';
-
-  @override
   String recurringCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -434,6 +430,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recurringStart => 'Первый платёж';
+
+  @override
+  String recurringWillCreate(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сразу запишется $count платежей, первый $date',
+      few: 'Сразу запишутся $count платежа, первый $date',
+      one: 'Сразу запишется 1 платёж ($date)',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get refresh => 'Обновить';

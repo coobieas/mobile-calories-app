@@ -213,8 +213,16 @@ ORDER BY r.created_at
   Future<DateTime?> nextDate(RecurringRuleRow rule) async =>
       _next(rule, await _lastCreated(rule.id));
 
-  static DateTime? _next(RecurringRuleRow rule, DateTime? lastCreated) {
-    final schedule = scheduleOf(rule);
+  /// When [ruleId] last created an operation (deleted ones included), as a
+  /// local time; `null` if never.
+  Future<DateTime?> lastCreated(String ruleId) async =>
+      (await _lastCreated(ruleId))?.toLocal();
+
+  static DateTime? _next(RecurringRuleRow rule, DateTime? lastCreated) =>
+      nextOccurrence(scheduleOf(rule), lastCreated);
+
+  /// The first date of [schedule] after [lastCreated], or its start.
+  static DateTime? nextOccurrence(Schedule schedule, DateTime? lastCreated) {
     return schedule.nextAfter(
       lastCreated?.toLocal() ??
           schedule.occurrence(0).subtract(const Duration(days: 1)),
