@@ -4,6 +4,7 @@
   "accountCurrency": "Валюта",
   "accountInitialBalance": "Начальный остаток",
   "accountName": "Название",
+  "accountOperations": "Операции счёта",
   "accountTypeBank": "Банковский счёт",
   "accountTypeCard": "Карта",
   "accountTypeCash": "Наличные",
@@ -152,5 +153,7 @@
   "transactionsEmpty": "Операций пока нет.",
   "transfer": "Перевод",
   "unarchive": "Вернуть",
-  "uncategorized": "Без категории"
+  "uncategorized": "Без категории",
+  "welcomeBody": "Выберите валюту для итогов и отчётов, затем добавьте первый счёт: карту, наличные или накопления.",
+  "welcomeTitle": "Добро пожаловать!"
 }

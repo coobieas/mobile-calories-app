@@ -22,6 +22,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accountName => 'Название';
 
   @override
+  String get accountOperations => 'Операции счёта';
+
+  @override
   String get accountTypeBank => 'Банковский счёт';
 
   @override
@@ -511,4 +514,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get uncategorized => 'Без категории';
+
+  @override
+  String get welcomeBody =>
+      'Выберите валюту для итогов и отчётов, затем добавьте первый счёт: карту, наличные или накопления.';
+
+  @override
+  String get welcomeTitle => 'Добро пожаловать!';
 }

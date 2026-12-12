@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:finance_app/app/router.dart';
 import 'package:finance_app/core/db/default_categories.dart';
 import 'package:finance_app/core/money/money.dart';
 import 'package:finance_app/core/utils/async_combine.dart';
@@ -15,6 +16,7 @@ import 'package:finance_app/features/transactions/presentation/transactions_prov
 import 'package:finance_app/l10n/app_localizations.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -109,7 +111,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                 child: Text(l10n.noExpenses, textAlign: TextAlign.center),
               )
             else
-              _CategoryPie(items: report.byCategory),
+              _CategoryPie(items: report.byCategory, month: _month),
             const SizedBox(height: 24),
             Text(
               l10n.incomeVsExpenses,
@@ -170,7 +172,9 @@ class _TotalsCard extends StatelessWidget {
 }
 
 class _CategoryPie extends StatelessWidget {
-  const new({required this.items});
+  const new({required this.items, required this.month});
+
+  final DateRange month;
 
   final List<CategoryTotal> items;
 
@@ -226,6 +230,19 @@ class _CategoryPie extends StatelessWidget {
                   .format(total == 0 ? 0 : items[i].total.minor / total),
             ),
             trailing: Text(items[i].total.format(locale: locale)),
+            // Opens the month's operations of this category.
+            onTap: items[i].category == null
+                ? null
+                : () => context.push(
+                    Routes.filteredTransactions(
+                      title: categoryDisplayName(
+                        items[i].category!,
+                        Localizations.localeOf(context).languageCode,
+                      ),
+                      month: month.start,
+                      categoryId: items[i].category!.id,
+                    ),
+                  ),
           ),
       ],
     );

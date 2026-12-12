@@ -80,7 +80,7 @@ void main() {
 
   testWidgets('starts on the dashboard and switches tabs', (tester) async {
     await pumpApp(tester);
-    expect(find.text('Счетов пока нет. Добавьте первый.'), findsWidgets);
+    expect(find.text('Добро пожаловать!'), findsOneWidget);
 
     await tester.tap(find.text('Счета'));
     await settle(tester);
@@ -484,5 +484,82 @@ void main() {
     await settle(tester);
     expect(find.byKey(const Key('upcomingPayments')), findsOneWidget);
     expect(find.text('Gym'), findsOneWidget);
+  });
+
+  testWidgets('first launch picks the main currency', (tester) async {
+    await pumpApp(tester, locale: const Locale('en'));
+    expect(find.byKey(const Key('welcome')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('welcomeCurrency')));
+    await settle(tester);
+    await tester.tap(find.text('USD').last);
+    await settle(tester);
+    expect(
+      (await real(tester, () => SettingsRepository(db).get())).baseCurrency,
+      'USD',
+    );
+    await tester.tap(find.byKey(const Key('welcomeAddAccount')));
+    await settle(tester);
+    expect(find.byKey(const Key('accountName')), findsOneWidget);
+  });
+
+  testWidgets('opens operations of an account and of a report category', (
+    tester,
+  ) async {
+    final card = await createAccount(tester, 'Card', Currency.uah, 0);
+    final cash = await createAccount(tester, 'Cash', Currency.uah, 0);
+    final repo = TransactionsRepository(db);
+    final cats = CategoriesRepository(db);
+    final now = DateTime.now();
+    await real(tester, () async {
+      final coffee = await cats.create(
+        name: 'Coffee',
+        kind: CategoryKind.expense,
+        parentId: stableId('category:cafe'),
+      );
+      await repo.add(
+        type: TransactionType.expense,
+        accountId: card,
+        amount: const Money(5000, Currency.uah),
+        occurredAt: now,
+        categoryId: coffee,
+        note: 'Latte',
+      );
+      await repo.add(
+        type: TransactionType.expense,
+        accountId: cash,
+        amount: const Money(7000, Currency.uah),
+        occurredAt: now,
+        categoryId: stableId('category:transport'),
+        note: 'Bus',
+      );
+      await repo.addTransfer(
+        fromAccountId: cash,
+        toAccountId: card,
+        sent: const Money(1000, Currency.uah),
+        occurredAt: now,
+      );
+    });
+    await pumpApp(tester, locale: const Locale('en'));
+
+    await tester.tap(find.text('Accounts'));
+    await settle(tester);
+    await tester.tap(find.text('Card'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('accountOperations')));
+    await settle(tester);
+    expect(find.text('Latte'), findsNothing); // note is in the subtitle
+    expect(find.textContaining('Latte'), findsOneWidget);
+    expect(find.textContaining('Bus'), findsNothing);
+    expect(find.text('Cash → Card'), findsOneWidget); // incoming transfer
+    await tester.pageBack();
+    await settle(tester);
+
+    await tester.tap(find.text('Reports'));
+    await settle(tester);
+    // The parent category sums its subcategory and opens both.
+    await tester.tap(find.text('Cafes & restaurants'));
+    await settle(tester);
+    expect(find.textContaining('Latte'), findsOneWidget);
+    expect(find.textContaining('Bus'), findsNothing);
   });
 }

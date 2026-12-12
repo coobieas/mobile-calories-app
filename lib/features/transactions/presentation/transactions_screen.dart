@@ -1,8 +1,10 @@
 import 'package:finance_app/app/router.dart';
+import 'package:finance_app/core/db/app_database.dart';
 import 'package:finance_app/core/utils/dates.dart';
 import 'package:finance_app/core/widgets/async_value_view.dart';
 import 'package:finance_app/core/widgets/dialogs.dart';
 import 'package:finance_app/core/widgets/month_switcher.dart';
+import 'package:finance_app/features/categories/data/categories_repository.dart';
 import 'package:finance_app/features/transactions/data/transactions_repository.dart';
 import 'package:finance_app/features/transactions/domain/transaction_details.dart';
 import 'package:finance_app/features/transactions/domain/transaction_search.dart';
@@ -15,14 +17,35 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TransactionsScreen extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({
+    this.title,
+    this.accountId,
+    this.categoryId,
+    this.initialMonth,
+    super.key,
+  });
+
+  /// Shown instead of the tab title when the list is filtered.
+  final String? title;
+
+  /// Only operations of this account (either side of a transfer).
+  final String? accountId;
+
+  /// Only operations of this category and its subcategories.
+  final String? categoryId;
+
+  final DateTime? initialMonth;
+
+  bool get isFiltered => accountId != null || categoryId != null;
 
   @override
   ConsumerState<TransactionsScreen> createState() => _TransactionsScreenState();
 }
 
 class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
-  DateRange _month = DateRange.month(DateTime.now());
+  late DateRange _month = DateRange.month(
+    widget.initialMonth ?? DateTime.now(),
+  );
 
   /// `null` while the search field is closed.
   String? _query;
@@ -46,6 +69,29 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     return ok;
   }
 
+  List<TransactionDetails> _applyFilter(List<TransactionDetails> items) {
+    if (!widget.isFiltered) return items;
+    final accountId = widget.accountId;
+    final categoryId = widget.categoryId;
+    final children = categoryId == null
+        ? const <String>{}
+        : {
+            categoryId,
+            for (final c
+                in ref.watch(allCategoriesProvider).value ??
+                    const <CategoryRow>[])
+              if (c.parentId == categoryId) c.id,
+          };
+    return [
+      for (final item in items)
+        if ((accountId == null ||
+                item.transaction.accountId == accountId ||
+                item.counterpartAccountId == accountId) &&
+            (categoryId == null || children.contains(item.category?.id)))
+          item,
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -53,7 +99,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: _query == null
-            ? Text(l10n.navTransactions)
+            ? Text(widget.title ?? l10n.navTransactions)
             : TextField(
                 key: const Key('searchField'),
                 controller: _search,
@@ -99,7 +145,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
       ),
       body: AsyncValueView(
         value: ref.watch(monthTransactionsProvider(_month)),
-        data: (all) {
+        data: (unfiltered) {
+          final all = _applyFilter(unfiltered);
           final query = _query ?? '';
           final language = Localizations.localeOf(context).languageCode;
           final items = query.trim().isEmpty

@@ -4,6 +4,7 @@
   "accountCurrency": "Currency",
   "accountInitialBalance": "Initial balance",
   "accountName": "Name",
+  "accountOperations": "Operations",
   "accountTypeBank": "Bank account",
   "accountTypeCard": "Card",
   "accountTypeCash": "Cash",
@@ -222,5 +223,7 @@
   "transactionsEmpty": "No transactions yet.",
   "transfer": "Transfer",
   "unarchive": "Restore",
-  "uncategorized": "No category"
+  "uncategorized": "No category",
+  "welcomeBody": "Choose the currency for totals and reports, then add your first account: a card, cash or savings.",
+  "welcomeTitle": "Welcome!"
 }

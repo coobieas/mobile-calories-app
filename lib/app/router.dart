@@ -29,6 +29,23 @@ abstract final class Routes {
   static const recurring = '/recurring';
   static const backup = '/backup';
   static const privacy = '/privacy';
+
+  /// Operations of one account or category (with its subcategories) in a
+  /// month, opened from accounts and reports.
+  static String filteredTransactions({
+    required String title,
+    required DateTime month,
+    String? accountId,
+    String? categoryId,
+  }) => Uri(
+    path: '/operations',
+    queryParameters: {
+      'title': title,
+      'month': '${month.year}-${month.month}',
+      'account': ?accountId,
+      'category': ?categoryId,
+    },
+  ).toString();
 }
 
 final _rootKey = GlobalKey<NavigatorState>();
@@ -70,6 +87,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.backup,
         builder: (context, state) => const BackupScreen(),
+      ),
+      GoRoute(
+        path: '/operations',
+        builder: (context, state) {
+          final q = state.uri.queryParameters;
+          final parts = (q['month'] ?? '').split('-');
+          final year = int.tryParse(parts.first);
+          final month = parts.length > 1 ? int.tryParse(parts[1]) : null;
+          return TransactionsScreen(
+            title: q['title'],
+            accountId: q['account'],
+            categoryId: q['category'],
+            initialMonth: year != null && month != null
+                ? DateTime(year, month)
+                : null,
+          );
+        },
       ),
       GoRoute(
         path: Routes.privacy,

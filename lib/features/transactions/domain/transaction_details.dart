@@ -13,6 +13,7 @@ class TransactionDetails {
     required this.accountName,
     this.category,
     this.counterpartAccountName,
+    this.counterpartAccountId,
     this.counterpartAmount,
   });
 
@@ -20,6 +21,7 @@ class TransactionDetails {
   final String accountName;
   final CategoryRow? category;
   final String? counterpartAccountName;
+  final String? counterpartAccountId;
   final Money? counterpartAmount;
 
   String get id => transaction.id;

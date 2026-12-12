@@ -1,11 +1,14 @@
 import 'package:finance_app/app/router.dart';
+import 'package:finance_app/core/money/currency.dart';
 import 'package:finance_app/core/money/money.dart';
 import 'package:finance_app/core/utils/dates.dart';
 import 'package:finance_app/core/widgets/async_value_view.dart';
 import 'package:finance_app/features/accounts/presentation/accounts_providers.dart';
+import 'package:finance_app/features/accounts/presentation/add_account_sheet.dart';
 import 'package:finance_app/features/budgets/presentation/budgets_providers.dart';
 import 'package:finance_app/features/budgets/presentation/budgets_screen.dart';
 import 'package:finance_app/features/rates/data/exchange_rates_repository.dart';
+import 'package:finance_app/features/rates/data/rates_service.dart';
 import 'package:finance_app/features/recurring/data/recurring_repository.dart';
 import 'package:finance_app/features/recurring/presentation/recurring_screen.dart';
 import 'package:finance_app/features/reports/presentation/reports_screen.dart';
@@ -131,13 +134,39 @@ class _BalanceCard extends ConsumerWidget {
           value: ref.watch(accountsWithBalanceProvider),
           data: (accounts) {
             if (accounts.isEmpty) {
+              // First launch: pick the main currency before any amounts exist.
               return Column(
+                key: const Key('welcome'),
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.accountsEmpty),
+                  Text(l10n.welcomeTitle, style: theme.textTheme.titleLarge),
                   const SizedBox(height: 8),
-                  FilledButton.tonal(
-                    onPressed: () => context.go(Routes.accounts),
+                  Text(l10n.welcomeBody),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    key: const Key('welcomeCurrency'),
+                    initialValue: base.code,
+                    decoration: InputDecoration(
+                      labelText: l10n.settingsBaseCurrency,
+                    ),
+                    items: [
+                      for (final c in Currency.all)
+                        DropdownMenuItem(value: c.code, child: Text(c.code)),
+                    ],
+                    onChanged: (code) async {
+                      if (code == null || code == base.code) return;
+                      await ref
+                          .read(settingsRepositoryProvider)
+                          .setBaseCurrency(Currency.of(code));
+                      await ref
+                          .read(ratesServiceProvider)
+                          .refreshIfDue(force: true);
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton(
+                    key: const Key('welcomeAddAccount'),
+                    onPressed: () => showAddAccountSheet(context),
                     child: Text(l10n.accountsAdd),
                   ),
                 ],

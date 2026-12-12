@@ -122,6 +122,12 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get accountName;
 
+  /// No description provided for @accountOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Operations'**
+  String get accountOperations;
+
   /// No description provided for @accountTypeBank.
   ///
   /// In en, this message translates to:
@@ -1015,6 +1021,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No category'**
   String get uncategorized;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the currency for totals and reports, then add your first account: a card, cash or savings.'**
+  String get welcomeBody;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome!'**
+  String get welcomeTitle;
 }
 
 class _AppLocalizationsDelegate

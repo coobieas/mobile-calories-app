@@ -22,6 +22,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountName => 'Name';
 
   @override
+  String get accountOperations => 'Operations';
+
+  @override
   String get accountTypeBank => 'Bank account';
 
   @override
@@ -509,4 +512,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uncategorized => 'No category';
+
+  @override
+  String get welcomeBody =>
+      'Choose the currency for totals and reports, then add your first account: a card, cash or savings.';
+
+  @override
+  String get welcomeTitle => 'Welcome!';
 }

@@ -276,6 +276,7 @@ class TransactionsRepository {
               accountName: row.readTable(_db.accounts).name,
               category: row.readTableOrNull(_db.categories),
               counterpartAccountName: row.readTableOrNull(otherAccount)?.name,
+              counterpartAccountId: otherLeg?.accountId,
               counterpartAmount: otherLeg == null
                   ? null
                   : Money(otherLeg.amountMinor, Currency.of(otherLeg.currency)),

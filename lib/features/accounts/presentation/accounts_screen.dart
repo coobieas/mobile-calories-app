@@ -107,6 +107,12 @@ class AccountsScreen extends ConsumerWidget {
               onTap: () => Navigator.of(context).pop('rename'),
             ),
             ListTile(
+              key: const Key('accountOperations'),
+              leading: const Icon(Icons.receipt_long_outlined),
+              title: Text(l10n.accountOperations),
+              onTap: () => Navigator.of(context).pop('operations'),
+            ),
+            ListTile(
               key: const Key('adjustBalance'),
               leading: const Icon(Icons.tune),
               title: Text(l10n.adjustBalance),
@@ -135,6 +141,14 @@ class AccountsScreen extends ConsumerWidget {
         if (name != null && name.trim().isNotEmpty) {
           await repo.rename(item.account.id, name);
         }
+      case 'operations':
+        await context.push(
+          Routes.filteredTransactions(
+            title: item.account.name,
+            month: DateTime.now(),
+            accountId: item.account.id,
+          ),
+        );
       case 'adjust':
         final current = await _askBalance(context, item);
         if (current != null) await repo.adjustBalance(item.account.id, current);
