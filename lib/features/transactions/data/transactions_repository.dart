@@ -183,6 +183,32 @@ class TransactionsRepository {
     });
   }
 
+  /// Undoes [delete]: brings back the operation (both legs of a transfer)
+  /// removed in that same deletion.
+  Future<void> restore(String id) {
+    return _db.transaction(() async {
+      final row = await (_db.select(
+        _db.transactions,
+      )..where((t) => t.id.equals(id))).getSingleOrNull();
+      final deletedAt = row?.deletedAt;
+      if (row == null || deletedAt == null) return;
+      final query = _db.update(_db.transactions)
+        ..where((t) => t.deletedAt.equals(deletedAt));
+      final groupId = row.transferGroupId;
+      if (groupId != null) {
+        query.where((t) => t.transferGroupId.equals(groupId));
+      } else {
+        query.where((t) => t.id.equals(id));
+      }
+      await query.write(
+        TransactionsCompanion(
+          deletedAt: const Value(null),
+          updatedAt: Value(nowUtc()),
+        ),
+      );
+    });
+  }
+
   Future<TransactionRow?> findById(String id) {
     return (_db.select(
       _db.transactions,

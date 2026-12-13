@@ -1004,6 +1004,12 @@ abstract class AppLocalizations {
   /// **'To account'**
   String get toAccount;
 
+  /// No description provided for @transactionDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation deleted'**
+  String get transactionDeleted;
+
   /// No description provided for @transactionsAdd.
   ///
   /// In en, this message translates to:
@@ -1033,6 +1039,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No category'**
   String get uncategorized;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
 
   /// No description provided for @welcomeBody.
   ///
